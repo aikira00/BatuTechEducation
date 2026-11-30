@@ -64,7 +64,7 @@ public class Team {
 
     public void playTurn(){
 
-        if(!isFinished()){
+        if(!isFinished() && giftsToPrepare[nextGiftToDo] != null){
             this.curWorkingGift = giftsToPrepare[nextGiftToDo];
             System.out.println(name + ":");
 
@@ -97,15 +97,15 @@ public class Team {
     }
 
     public boolean isFinished() {
-        return countGiftDone == countGiftToDo; // tutti quelli che doveva fare la squadra
+        return countGiftDone == giftsToPrepare.length; // tutti quelli che doveva fare la squadra
     }
 
     // Babbo Natale ritira i regali: un array nuovo, solo quelli pronti
     public Gift[] deliver() {
         Gift[] sack = new Gift[this.countGiftDone];
         int n = 0;
-        for (int i = 0; i < countGiftToDo; i++) {
-            if (giftsToPrepare[i].isReady()) {
+        for (int i = 0; i < giftsToPrepare.length; i++) {
+            if (giftsToPrepare[i] != null && giftsToPrepare[i].isReady()) {
                 sack[n] = giftsToPrepare[i];
                 n++;
             }

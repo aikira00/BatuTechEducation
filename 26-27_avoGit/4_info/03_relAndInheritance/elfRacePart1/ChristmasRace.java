@@ -11,6 +11,8 @@ public class ChristmasRace {
         System.out.print("Babbo Natale, quanti turni dura la gara? ");
         int turns = keyboard.nextInt();
 
+
+
         // 2. gli elfi della tabella
         Elf pigna = new Elf("Pigna", "postino");
         Elf trucciolo = new Elf("Trucciolo", "falegname");
