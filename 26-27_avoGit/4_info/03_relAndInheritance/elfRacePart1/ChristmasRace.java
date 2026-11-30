@@ -25,37 +25,37 @@ public class ChristmasRace {
 
         // 3. le squadre
         Team snowflakes = new Team("I Fiocchi", gifts);
-        snowflakes.add(pigna);
-        snowflakes.add(trucciolo);
-        snowflakes.add(nastrina);
+        snowflakes.addTeamMember(pigna);
+        snowflakes.addTeamMember(trucciolo);
+        snowflakes.addTeamMember(nastrina);
         Team baubles = new Team("Le Palline", gifts);
-        baubles.add(brina);
-        baubles.add(tizzone);
-        baubles.add(vischio);
+        baubles.addTeamMember(brina);
+        baubles.addTeamMember(tizzone);
+        baubles.addTeamMember(vischio);
         Team stockings = new Team("Le Calze", gifts);
-        stockings.add(cannella);
-        stockings.add(zenzero);
+        stockings.addTeamMember(cannella);
+        stockings.addTeamMember(zenzero);
         Team candyCanes = new Team("I Bastoncini", gifts);   // passo 4
-        candyCanes.add(bisco);
-        candyCanes.add(scintilla);
+        candyCanes.addTeamMember(bisco);
+        candyCanes.addTeamMember(scintilla);
 
         // le letterine: a ogni squadra le sue, una per regalo; i desideri a giro
         String[] wishes = {"un trenino", "una bambola", "un pallone"};
         for (int i = 0; i < gifts; i++) {
             String wish = wishes[i % wishes.length];
-            snowflakes.receive(new Letter(wish));
-            baubles.receive(new Letter(wish));
-            stockings.receive(new Letter(wish));
-            candyCanes.receive(new Letter(wish));   // passo 4
+            snowflakes.receiveLetter(new Letter(wish));
+            baubles.receiveLetter(new Letter(wish));
+            stockings.receiveLetter(new Letter(wish));
+            candyCanes.receiveLetter(new Letter(wish));   // passo 4
         }
 
         // 4. la fabbrica e la gara
-        Workshop workshop = new Workshop();
+        Factory workshop = new Factory(turns);
         workshop.add(snowflakes);
         workshop.add(baubles);
         workshop.add(stockings);
         workshop.add(candyCanes);   // passo 4
-        workshop.race(turns);
+        workshop.race();
 
         // 5. Babbo Natale ritira i regali pronti: ogni squadra gli dà i suoi
         System.out.println("--- Babbo Natale ritira i regali ---");
@@ -67,7 +67,12 @@ public class ChristmasRace {
         System.out.println(stockings.getName() + ": " + stockingsSack.length + " regali");
         Gift[] candyCanesSack = candyCanes.deliver();   // passo 4
         System.out.println(candyCanes.getName() + ": " + candyCanesSack.length + " regali");
-
+        System.out.println("--- Babbo Natale decreta il vincitore ---");
+        Team best = workshop.getBestTeam();
+        if(best != null)
+            System.out.println("Vince " + best.getName());
+        else
+            System.out.println("Nessuna squadra ha finito");
         keyboard.close();
     }
 }

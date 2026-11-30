@@ -10,10 +10,12 @@ public class Letter {
     }
 
     public String getText() {
+
         return text;
     }
 
     public boolean isRead() {
+
         return read;
     }
 
