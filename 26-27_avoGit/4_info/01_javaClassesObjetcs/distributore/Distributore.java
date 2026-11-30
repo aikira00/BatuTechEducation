@@ -1,3 +1,5 @@
+package distributore;
+
 public class Distributore {
 
     // variabili d'istanza: cosa sa

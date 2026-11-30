@@ -1,4 +1,4 @@
-package chiEThis;
+package recensione.chiEThis;
 
 public class RecensioneTestDrive {
     public static void main(String[] args) {

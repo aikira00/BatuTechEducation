@@ -1,4 +1,4 @@
-package senzaCostruttore;
+package sveglia.senzaCostruttore;
 
 public class SvegliaTestDrive {
     public static void main(String[] args) {

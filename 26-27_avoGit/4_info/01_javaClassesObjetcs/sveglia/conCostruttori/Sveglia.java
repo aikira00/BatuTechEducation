@@ -1,4 +1,4 @@
-package conCostruttori;
+package sveglia.conCostruttori;
 
 // PASSO 2 — costruttori (due, in overloading): il secondo chiama il primo con this(...),
 // come nelle slide 35-36. Getter e setter come nella 02 Parte 2: il costruttore

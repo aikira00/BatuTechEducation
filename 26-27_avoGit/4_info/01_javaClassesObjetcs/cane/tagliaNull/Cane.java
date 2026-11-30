@@ -1,4 +1,4 @@
-package tagliaNull;
+package cane.tagliaNull;
 
 // PASSO 5 — null: il setTaglia delle slide 14 e 26, con la variabile a sinistra di equals.
 // Se t è null, t.equals(...) lancia NullPointerException.

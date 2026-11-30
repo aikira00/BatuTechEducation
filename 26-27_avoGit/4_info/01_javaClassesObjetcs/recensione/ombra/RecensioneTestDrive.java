@@ -1,4 +1,4 @@
-package ombra;
+package recensione.ombra;
 
 public class RecensioneTestDrive {
     public static void main(String[] args) {

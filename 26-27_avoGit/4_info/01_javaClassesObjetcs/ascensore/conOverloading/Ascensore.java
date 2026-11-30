@@ -1,4 +1,5 @@
-package edu.avo.conOverloading;
+///
+package ascensore.conOverloading;
 
 // PASSO 2 — l'ascensore conosce i suoi limiti e decide da solo.
 // Overloading su costruttori (con this(...)) e su metodi: sali() e sali(int piani).

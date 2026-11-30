@@ -1,3 +1,5 @@
+package distributore;
+
 public class DistributoreTestDrive {
     public static void main(String[] args) {
         Distributore d = new Distributore();

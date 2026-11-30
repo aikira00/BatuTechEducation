@@ -1,4 +1,4 @@
-package mainInterattivoTv;
+package televisione.mainInterattivoTv;
 
 // La Televisione della soluzione di "Dal diagramma al codice: la televisione" (esercitazione 06), senza modifiche.
 public class Televisione {

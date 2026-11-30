@@ -1,3 +1,5 @@
+package televisione.pei;
+
 public class Televisione {
     private String marca;
     private boolean accesa;

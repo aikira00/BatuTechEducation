@@ -1,4 +1,4 @@
-package conThis;
+package recensione.conThis;
 
 public class RecensioneTestDrive {
     public static void main(String[] args) {

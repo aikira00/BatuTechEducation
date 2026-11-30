@@ -1,3 +1,5 @@
+package cane;
+
 public class CaneTestDrive {
     public static void main(String[] args) {
         Cane cane = new Cane();

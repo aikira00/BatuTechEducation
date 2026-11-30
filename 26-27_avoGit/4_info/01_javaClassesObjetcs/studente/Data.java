@@ -1,4 +1,4 @@
-package conDate;
+package studente;
 
 // La Data della consegna "classe Data": giorno, mese, anno, getter e setter, due costruttori,
 // toString con le barre ("26/08/18"), toStringAlfabetico ("10 Ottobre 2026"), controlloData con l'array dei giorni.

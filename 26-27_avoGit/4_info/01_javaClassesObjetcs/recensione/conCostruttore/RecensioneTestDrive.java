@@ -1,4 +1,4 @@
-package conCostruttore;
+package recensione.conCostruttore;
 
 public class RecensioneTestDrive {
     public static void main(String[] args) {

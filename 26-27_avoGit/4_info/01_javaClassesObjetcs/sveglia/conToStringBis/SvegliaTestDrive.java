@@ -1,4 +1,4 @@
-package conToStringBis;
+package sveglia.conToStringBis;
 
 // Il main della "Verifica" di "Siete il compilatore, bis": l'output deve essere quello atteso.
 public class SvegliaTestDrive {

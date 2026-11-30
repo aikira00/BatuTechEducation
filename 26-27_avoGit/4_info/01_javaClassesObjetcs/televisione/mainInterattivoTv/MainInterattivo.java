@@ -1,4 +1,4 @@
-package mainInterattivoTv;
+package televisione.mainInterattivoTv;
 
 // "La televisione, parte 2" (esercitazione 06_01): un main interattivo che usa la Televisione della 06, senza modificarla.
 // Il main non controlla mai le regole del televisore: controlla solo l'input dell'utente (cifre, numero del televisore).

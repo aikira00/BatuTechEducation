@@ -1,4 +1,4 @@
-package senzaCostruttore;
+package sveglia.senzaCostruttore;
 
 // PASSO 1 — lo scenario A dell'esercitazione "Siete il compilatore", corretto.
 // Nessun costruttore: una sveglia appena creata ha i valori di default.

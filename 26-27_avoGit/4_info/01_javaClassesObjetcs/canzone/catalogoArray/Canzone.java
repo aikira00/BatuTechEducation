@@ -1,4 +1,4 @@
-package catalogoArray;
+package canzone.catalogoArray;
 
 // "Dallo scenario al codice: il jukebox dell'intervallo" (esercitazione 08): la classe che nasce dalla mail di Giulia.
 // Nessun setter: una canzone inserita non si modifica, e gli ascolti crescono solo suonandola.

@@ -1,4 +1,4 @@
-package mainInterattivo;
+package sveglia.mainInterattivo;
 
 // PASSO 4 — la Sveglia del passo 3 (soluzione del bis), senza modifiche: la usa MainInterattivo.
 public class Sveglia {

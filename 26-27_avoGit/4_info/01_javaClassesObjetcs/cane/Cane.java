@@ -1,3 +1,4 @@
+package cane;
 // PASSO 1 — tutto aperto: chiunque può scrivere qualunque cosa nelle variabili
 public class Cane {
      String nome;

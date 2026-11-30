@@ -1,4 +1,4 @@
-package conDate;
+package studente;
 
 // "Dal diagramma al codice: lo studente" (esercitazione 12): una classe con due attributi di tipo Data.
 // Le date le crea lo studente stesso, nel costruttore e in iscrivi: composizione. Il main non ha mai

@@ -1,4 +1,4 @@
-package nomiDiversi;
+package recensione.nomiDiversi;
 
 public class RecensioneTestDrive {
     public static void main(String[] args) {

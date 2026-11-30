@@ -1,3 +1,5 @@
+package televisione.pei;
+
 public class TelevisioneTestDrive {
     public static void main(String[] args) {
         Televisione sala = new Televisione("Sony");

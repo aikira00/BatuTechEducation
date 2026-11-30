@@ -1,4 +1,4 @@
-package conThis;
+package recensione.conThis;
 
 // PASSO 3 — this.stelle è la variabile dell'oggetto su cui è stato chiamato il metodo,
 // stelle da solo è il parametro. Nomi chiari e nessuna ambiguità.

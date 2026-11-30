@@ -1,4 +1,4 @@
-package ombra;
+package recensione.ombra;
 
 // PASSO 2 — diamo ai parametri nomi chiari: stelle, autore, locale.
 // Compila senza errori. Ma dentro il setter "stelle" è il PARAMETRO,

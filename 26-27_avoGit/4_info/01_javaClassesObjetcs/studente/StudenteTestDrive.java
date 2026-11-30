@@ -1,4 +1,4 @@
-package conDate;
+package studente;
 
 // Il main dell'esercitazione 12, da prevedere su carta prima di eseguirlo.
 public class StudenteTestDrive {

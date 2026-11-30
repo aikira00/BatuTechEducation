@@ -1,4 +1,4 @@
-package attrPriv;
+package cane.attrPriv;
 
 // PASSO 2 — variabili private, metodi public.
 // Da fuori nessuno può più toccare lo stato... ma nemmeno impostarlo.

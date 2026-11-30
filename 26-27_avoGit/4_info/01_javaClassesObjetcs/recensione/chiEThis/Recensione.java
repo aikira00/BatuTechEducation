@@ -1,4 +1,4 @@
-package chiEThis;
+package recensione.chiEThis;
 
 // PASSO 4 — chi è this? L'oggetto su cui è stato chiamato il metodo.
 // In piuGenerosaDi ci sono DUE recensioni: this e altra.

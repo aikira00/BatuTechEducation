@@ -1,4 +1,4 @@
-package edu.avo.aperto;
+package ascensore.aperto;
 
 // PASSO 1 — lo scenario B dell'esercitazione "Siete il compilatore", corretto
 // nel secondo modo: si aggiunge il metodo apriPorte() che mancava.

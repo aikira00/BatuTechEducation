@@ -1,4 +1,4 @@
-package infoHiding;
+package cane.infoHiding;
 
 // Stesso identico main del passo 3 (cambia solo il package): stesso output.
 // La classe Cane dentro è cambiata, ma da qui non si vede.

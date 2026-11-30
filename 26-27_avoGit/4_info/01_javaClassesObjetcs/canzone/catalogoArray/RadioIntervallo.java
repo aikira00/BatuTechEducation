@@ -1,4 +1,4 @@
-package catalogoArray;
+package canzone.catalogoArray;
 
 // "Dallo scenario al codice: il jukebox dell'intervallo" (esercitazione 08): il catalogo è un array di Canzone nel main.
 // Il main non controlla mai le regole della canzone (genere, durata): controlla solo l'input dell'utente.

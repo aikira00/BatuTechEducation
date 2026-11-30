@@ -1,4 +1,4 @@
-package attrPriv;
+package cane.attrPriv;
 
 public class CaneTestDriverPriv {
     public static void main(String[] args) {

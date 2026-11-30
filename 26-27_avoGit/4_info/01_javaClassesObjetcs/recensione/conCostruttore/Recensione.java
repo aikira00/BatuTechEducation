@@ -1,4 +1,4 @@
-package conCostruttore;
+package recensione.conCostruttore;
 
 // PASSO 5 — la soluzione delle slide: costruttore, toString e this.
 // Il costruttore fa nascere la recensione già con i suoi dati,

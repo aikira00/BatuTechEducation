@@ -1,4 +1,4 @@
-package conToStringBis;
+package sveglia.conToStringBis;
 
 // PASSO 3 — la soluzione di "Siete il compilatore, bis": setter con this,
 // il costruttore breve che chiama quello completo, toString() al posto di mostra(),

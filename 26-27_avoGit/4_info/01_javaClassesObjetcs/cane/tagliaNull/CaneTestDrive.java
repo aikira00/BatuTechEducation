@@ -1,4 +1,4 @@
-package tagliaNull;
+package cane.tagliaNull;
 
 // Il main della slide 26: fido non riceve mai una taglia, e il suo null arriva a setTaglia.
 public class CaneTestDrive {

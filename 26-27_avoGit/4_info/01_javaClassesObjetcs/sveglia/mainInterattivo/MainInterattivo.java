@@ -1,4 +1,4 @@
-package mainInterattivo;
+package sveglia.mainInterattivo;
 
 // PASSO 4 — "Siete il compilatore, parte 3": un main interattivo che usa la Sveglia del bis, senza modificarla.
 // Il main non controlla mai un orario: controlla solo l'input dell'utente (cifre, numero della sveglia).

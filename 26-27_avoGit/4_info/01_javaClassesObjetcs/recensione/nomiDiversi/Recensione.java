@@ -1,4 +1,4 @@
-package nomiDiversi;
+package recensione.nomiDiversi;
 
 // PASSO 1 — la soluzione dell'esercitazione: funziona.
 // I parametri dei setter hanno nomi diversi dalle variabili d'istanza (l, a, s),
