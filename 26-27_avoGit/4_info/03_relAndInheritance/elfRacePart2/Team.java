@@ -18,7 +18,7 @@ public class Team {
             System.out.println(name + ": numero di regali non valido, ne aspetto 1");
             this.gifts = new Gift[1];
         }
-        this.giftCount = 0;               // i regali arrivano con le letterine
+        this.giftCount = 0;               // i regali nascono quando arrivano le letterine
         this.turns = 0;
     }
 
@@ -35,17 +35,17 @@ public class Team {
         }
     }
 
-    public void prepare(Letter l) {
+    // la letterina arriva e la squadra crea subito il regalo, con il numero 1, 2, 3, …
+    public void receive(Letter l) {
         if (giftCount == gifts.length) {
             System.out.println(name + ": non aspetto altri regali, una letterina resta fuori");
         } else {
-            // il regalo lo crea la squadra, e gli dà il numero: 1, 2, 3, …
             gifts[giftCount] = new Gift(giftCount + 1, l);
             giftCount++;
         }
     }
 
-    // il primo regalo non ancora pronto; null se non ce ne sono
+    // il primo regalo non ancora pronto; null se sono tutti pronti
     private Gift nextGift() {
         for (int i = 0; i < giftCount; i++) {
             if (!gifts[i].isReady()) {
@@ -67,6 +67,19 @@ public class Team {
             }
         }
         return ready;
+    }
+
+    // Babbo Natale ritira i regali: un array nuovo, solo quelli pronti
+    public Gift[] deliver() {
+        Gift[] sack = new Gift[readyCount()];
+        int n = 0;
+        for (int i = 0; i < giftCount; i++) {
+            if (gifts[i].isReady()) {
+                sack[n] = gifts[i];
+                n++;
+            }
+        }
+        return sack;
     }
 
     public void playTurn() {

@@ -23,7 +23,7 @@ public class Gift {
     }
 
 
-    // l'elfo passa da qui: il regalo fa leggere la sua letterina e riferisce il testo
+    // il regalo fa leggere la sua letterina e riferisce il testo
     public boolean readLetter() {
         if(this.state.equals("in attesa")){
             letter.read();
