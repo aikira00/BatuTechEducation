@@ -17,7 +17,7 @@ public class Elfo {
         String statoAttuale = r.getStato();
         switch (mestiere) {
             case "postino":
-                if (statoAttuale.equals("in attesa")) {
+                if (statoAttuale.equals("IN_ATTESA")) {
                     boolean letterinaLetta = r.leggiLettera();
                     String testo = r.getDesiderioLetterina();
                     if (letterinaLetta) {
@@ -33,7 +33,7 @@ public class Elfo {
                 System.out.println("Il regalo : " + r.getNumero() + " passa da " + statoAttuale + " a " + r.getStato());
                 break;
             case "falegname":
-                if (statoAttuale.equals("da costruire")) {
+                if (statoAttuale.equals("DA_COSTRUIRE")) {
                     boolean fatto = r.costruisci();
                     if (fatto) {
                         System.out.println(nome + " costruisce il regalo " + r.getNumero());
@@ -47,7 +47,7 @@ public class Elfo {
                 System.out.println("Il regalo : " + r.getNumero() + " passa da " + statoAttuale + " a " + r.getStato());
                 break;
             case "impacchettatore":
-                if (statoAttuale.equals("da incartare")) {
+                if (statoAttuale.equals("DA_INCARTARE")) {
                     boolean fatto = r.impacchetta();
                     if (fatto) {
                         System.out.println(nome + " incarta il regalo " + r.getNumero());
@@ -62,11 +62,11 @@ public class Elfo {
                 break;
             case "tuttofare":      // passo 4
                 boolean fatto = false;
-                if (statoAttuale.equals("in attesa")) {
+                if (statoAttuale.equals("IN_ATTESA")) {
                     fatto = r.leggiLettera();
-                } else if (statoAttuale.equals("da costruire")) {
+                } else if (statoAttuale.equals("DA_COSTRUIRE")) {
                     fatto = r.costruisci();
-                } else if (statoAttuale.equals("da incartare")) {
+                } else if (statoAttuale.equals("DA_INCARTARE")) {
                     fatto = r.impacchetta();
                 }
                 if (fatto) {
