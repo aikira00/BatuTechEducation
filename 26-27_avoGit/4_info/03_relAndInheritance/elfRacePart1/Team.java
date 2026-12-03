@@ -12,7 +12,6 @@ public class Team {
     //nell'array ci sono regali pronti, regalo corrente e regali da fare... si potevano
     //usare più array e gestire spostamenti
     private Gift[] giftsToPrepare;
-    private Gift curWorkingGift;
     private int countGiftToDo;
     private int countGiftDone;
     private int nextGiftToDo;
@@ -30,7 +29,7 @@ public class Team {
             this.giftsToPrepare = new Gift[1];
 
         }
-        this.curWorkingGift = null;
+
         this.nextGiftToDo = 0;
         this.turns = 0;
         this.countGiftDone = 0;
@@ -63,9 +62,13 @@ public class Team {
     }
 
     public void playTurn(){
+        Gift curWorkingGift = null;
 
         if(!isFinished() && giftsToPrepare[nextGiftToDo] != null){
-            this.curWorkingGift = giftsToPrepare[nextGiftToDo];
+            //qui si potrebbe implementare una logica più efficiente
+            //lavoro sul primo regalo che ha lo stato compatibile con elfo
+            //metodo privato che cerca primo regalo con un certo stato
+            curWorkingGift = giftsToPrepare[nextGiftToDo];
             System.out.println(name + ":");
 
             //continuo a lavorare su regalo corrente
@@ -75,8 +78,7 @@ public class Team {
                 elves[i].work(curWorkingGift);
             }
 
-            //se il regalo è in stato pronto e la squadra è riuscita a
-            //preparare il regalo azzero il regalo per il prossimo turno
+            //mando avanti contatori quando regalo completato
             if (curWorkingGift.getState().equals("pronto")){
                 this.countGiftDone++;
                 this.nextGiftToDo ++;
