@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JOIN tra registi e film</title>
+<meta name="claude:search" content="Pagina didattica sulle JOIN in SQL con le tabelle REGISTA e FILM. Una griglia registi per film mostra il prodotto cartesiano (CROSS JOIN) e, per INNER, LEFT e RIGHT JOIN, quali coppie restano e quali righe si aggiungono con NULL; passando sopra una casella si legge la riga corrispondente. Accanto, le sintassi equivalenti (ON, USING, NATURAL JOIN, virgola con WHERE) e la differenza tra condizione nell'ON e nel WHERE. Rosso sipario su bianco, come una dispensa di basi di dati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Oswald:wght@500;600&display=swap">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>JOIN tra REGISTA e FILM</h1>
+    <p class="lead">Ogni JOIN parte dal prodotto cartesiano: ogni regista accanto a ogni film. INNER, LEFT e RIGHT JOIN decidono quali coppie tenere e quali righe aggiungere con NULL. I dati sono quelli del database <code>cinema</code>: 6 registi e 8 film; Paola Cortellesi non ha film in tabella.</p>
+    <nav class="toc" aria-label="Sezioni">
+      <a href="#cross">CROSS JOIN</a>
+      <a href="#inner">INNER JOIN</a>
+      <a href="#left">LEFT JOIN</a>
+      <a href="#right">RIGHT JOIN</a>
+      <a href="#sintesi">In sintesi</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="band" id="cross">
+  <div class="wrap two">
+    <figure class="pic">
+      <div class="scroll"><table class="mx" data-mode="cross" aria-label="Prodotto cartesiano: 6 registi per 8 film, 48 caselle"></table></div>
+      <p class="status" aria-live="polite">Passa sopra una casella, o toccala: è una riga del risultato.</p>
+      <figcaption>Righe: i registi (R.id_regista e cognome). Colonne: i film (F.codice, titolo, F.id_regista). Ogni casella è una coppia regista-film, cioè una riga della CROSS JOIN.</figcaption>
+      <details>
+        <summary>Le 48 righe del risultato</summary>
+        <p class="small">Solo alcune colonne; il segno rosso a sinistra marca le 8 righe con gli id uguali. Senza ORDER BY, MySQL può restituire le righe in un altro ordine.</p>
+        <div class="scroll"><table class="res" data-res="cross"></table></div>
+      </details>
+    </figure>
+    <div class="txt">
+      <h2>CROSS JOIN: tutte le coppie</h2>
+      <p>La CROSS JOIN mette ogni riga di REGISTA accanto a ogni riga di FILM, senza condizioni: 6 × 8 = 48 righe, una per casella. Entrano anche le coppie sbagliate, come Benigni con Inception.</p>
+      <p>In ogni casella c'è il confronto tra <code>R.id_regista</code> e <code>F.id_regista</code>: qui non conta, servirà alla INNER JOIN.</p>
+      <div class="q"><p class="lab">Con CROSS JOIN</p>
+<pre><code>SELECT *
+FROM REGISTA R CROSS JOIN FILM F;</code></pre></div>
+      <div class="q"><p class="lab">Con la virgola</p>
+<pre><code>SELECT *
+FROM REGISTA R, FILM F;</code></pre></div>
+      <div class="q"><p class="lab">In MySQL anche JOIN senza ON</p>
+<pre><code>SELECT *
+FROM REGISTA R JOIN FILM F;</code></pre></div>
+      <p class="note">In MySQL <code>JOIN</code>, <code>INNER JOIN</code> e <code>CROSS JOIN</code> sono sinonimi: dimenticare l'ON non dà errore, dà 48 righe. In SQL standard INNER JOIN vuole sempre l'ON.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="inner">
+  <div class="wrap two">
+    <figure class="pic">
+      <div class="scroll"><table class="mx" data-mode="inner" aria-label="INNER JOIN: restano le 8 caselle con F.id_regista uguale a R.id_regista"></table></div>
+      <p class="status" aria-live="polite">Passa sopra una casella, o toccala.</p>
+      <figcaption><i class="sw hit"></i> riga nel risultato <i class="sw off"></i> coppia scartata</figcaption>
+      <details>
+        <summary>Le 8 righe del risultato</summary>
+        <p class="small">Solo alcune colonne.</p>
+        <div class="scroll"><table class="res" data-res="inner"></table></div>
+      </details>
+    </figure>
+    <div class="txt">
+      <h2>INNER JOIN: le coppie giuste</h2>
+      <p>Delle 48 coppie restano quelle in cui il film punta al regista, cioè <code>F.id_regista = R.id_regista</code>: 8 righe, una per film, perché ogni film ha un solo regista. Cortellesi non compare: nella sua riga non resta nessuna casella.</p>
+      <p>INNER JOIN = prodotto cartesiano + filtro. Tutte le forme qui sotto danno le stesse 8 righe; il DBMS non costruisce davvero le 48 coppie, ma il risultato è quello.</p>
+      <div class="q"><p class="lab">Con ON</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  INNER JOIN FILM F
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">INNER si può omettere</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  JOIN FILM F
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">Con la virgola e il WHERE</p>
+<pre><code>SELECT *
+FROM REGISTA R, FILM F
+WHERE F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">CROSS JOIN e WHERE</p>
+<pre><code>SELECT *
+FROM REGISTA R CROSS JOIN FILM F
+WHERE F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">USING: la colonna ha lo stesso nome nelle due tabelle</p>
+<pre><code>SELECT *
+FROM REGISTA
+  JOIN FILM USING (id_regista);</code></pre></div>
+      <div class="q"><p class="lab">NATURAL JOIN: confronta tutte le colonne con lo stesso nome</p>
+<pre><code>SELECT *
+FROM REGISTA NATURAL JOIN FILM;</code></pre></div>
+      <p class="note">Se si dimentica il WHERE (o l'ON), si torna alle 48 righe. Con USING e NATURAL JOIN la colonna <code>id_regista</code> compare una volta sola, come prima colonna. NATURAL JOIN funziona perché l'unica colonna in comune è <code>id_regista</code>: se FILM avesse anche una colonna <code>nome</code>, confronterebbe pure quella, senza dirlo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="left">
+  <div class="wrap two">
+    <figure class="pic">
+      <div class="scroll"><table class="mx" data-mode="left" aria-label="LEFT JOIN: le 8 caselle della INNER JOIN più Cortellesi con NULL"></table></div>
+      <p class="status" aria-live="polite">Passa sopra una casella, o toccala.</p>
+      <figcaption><i class="sw hit"></i> riga della INNER JOIN <i class="sw non"></i> riga aggiunta con NULL <i class="sw noff"></i> nessuna riga aggiunta <i class="sw off"></i> coppia scartata</figcaption>
+      <details>
+        <summary>Le 9 righe del risultato</summary>
+        <p class="small">Solo alcune colonne. Con <code>SELECT *</code>, nella riga di Cortellesi sono NULL tutte le colonne di FILM.</p>
+        <div class="scroll"><table class="res" data-res="left"></table></div>
+      </details>
+    </figure>
+    <div class="txt">
+      <h2>LEFT JOIN: tutti i registi</h2>
+      <p>La LEFT JOIN tiene le 8 righe della INNER JOIN e aggiunge ogni regista rimasto senza film, con NULL nelle colonne di FILM: è la colonna NULL dello schema. Qui c'è solo Paola Cortellesi, quindi 9 righe.</p>
+      <div class="q"><p class="lab">Con LEFT JOIN</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  LEFT JOIN FILM F
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">OUTER si può omettere</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  LEFT OUTER JOIN FILM F
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">RIGHT JOIN con le tabelle scambiate</p>
+<pre><code>SELECT *
+FROM FILM F
+  RIGHT JOIN REGISTA R
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">Con USING</p>
+<pre><code>SELECT *
+FROM REGISTA
+  LEFT JOIN FILM USING (id_regista);</code></pre></div>
+      <p class="note">Con <code>SELECT *</code> la forma con RIGHT JOIN mette prima le colonne di FILM: le righe sono le stesse. Con la virgola e il WHERE la LEFT JOIN non si scrive: il WHERE può solo togliere righe dal prodotto cartesiano, e la riga di Cortellesi con i NULL lì non c'è.</p>
+
+      <h3>ON o WHERE?</h3>
+      <p>In una INNER JOIN una condizione in più dà lo stesso risultato nell'ON o nel WHERE. In una LEFT JOIN no.</p>
+      <div class="q"><p class="lab">Nell'ON: 6 righe</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  LEFT JOIN FILM F
+    ON F.id_regista = R.id_regista
+   AND F.anno &gt; 2015;</code></pre></div>
+      <p>Restano tutti i registi: Nolan con Oppenheimer, Unkrich con Coco, Genovese con Perfetti sconosciuti; Benigni, Docter e Cortellesi con NULL, perché nessun loro film è uscito dopo il 2015 (Inside Out è del 2015).</p>
+      <div class="q"><p class="lab">Nel WHERE: 3 righe</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  LEFT JOIN FILM F
+    ON F.id_regista = R.id_regista
+WHERE F.anno &gt; 2015;</code></pre></div>
+      <p>Il WHERE lavora dopo la JOIN: nelle righe con NULL, <code>NULL &gt; 2015</code> non è vero e la riga sparisce. Restano Coco, Perfetti sconosciuti e Oppenheimer, come in una INNER JOIN.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="right">
+  <div class="wrap two">
+    <figure class="pic">
+      <div class="scroll"><table class="mx" data-mode="right" aria-label="RIGHT JOIN: le 8 caselle della INNER JOIN; la riga NULL resta vuota"></table></div>
+      <p class="status" aria-live="polite">Passa sopra una casella, o toccala.</p>
+      <figcaption><i class="sw hit"></i> riga della INNER JOIN <i class="sw noff"></i> nessuna riga aggiunta <i class="sw off"></i> coppia scartata</figcaption>
+      <details>
+        <summary>Le 8 righe del risultato</summary>
+        <p class="small">Solo alcune colonne, in ordine di film.</p>
+        <div class="scroll"><table class="res" data-res="right"></table></div>
+      </details>
+    </figure>
+    <div class="txt">
+      <h2>RIGHT JOIN: tutti i film</h2>
+      <p>La RIGHT JOIN tiene le righe della INNER JOIN e aggiunge ogni film senza regista, con NULL nelle colonne di REGISTA: è la riga NULL dello schema. Nel database <code>cinema</code> <code>id_regista</code> è NOT NULL e ogni film ha il suo regista: la riga NULL resta vuota e le righe sono 8, come nella INNER JOIN.</p>
+      <div class="q"><p class="lab">Con RIGHT JOIN</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  RIGHT JOIN FILM F
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">OUTER si può omettere</p>
+<pre><code>SELECT *
+FROM REGISTA R
+  RIGHT OUTER JOIN FILM F
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <div class="q"><p class="lab">LEFT JOIN con le tabelle scambiate</p>
+<pre><code>SELECT *
+FROM FILM F
+  LEFT JOIN REGISTA R
+    ON F.id_regista = R.id_regista;</code></pre></div>
+      <p class="note">LEFT e RIGHT JOIN sono la stessa operazione vista dai due lati: conta quale tabella sta a sinistra. Per questo spesso si scrive solo LEFT JOIN, mettendo per prima la tabella da tenere intera.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sintesi">
+  <div class="wrap">
+    <h2>In sintesi</h2>
+    <table class="sum stack">
+      <thead><tr><th>JOIN</th><th>Righe</th><th>Cosa entra</th><th>Con la virgola e il WHERE</th></tr></thead>
+      <tbody>
+        <tr><td>CROSS JOIN</td><td class="n">48</td><td>tutte le coppie regista-film</td><td>sì: <code>FROM REGISTA R, FILM F</code></td></tr>
+        <tr><td>INNER JOIN</td><td class="n">8</td><td>le coppie con <code>F.id_regista = R.id_regista</code></td><td>sì: si aggiunge <code>WHERE F.id_regista = R.id_regista</code></td></tr>
+        <tr><td>LEFT JOIN</td><td class="n">9</td><td>le righe della INNER JOIN + i registi senza film, con NULL</td><td>no</td></tr>
+        <tr><td>RIGHT JOIN</td><td class="n">8</td><td>le righe della INNER JOIN + i film senza regista (qui nessuno)</td><td>no</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>Questa pagina è stata scritta dalla docente con l'assistenza di un sistema di intelligenza artificiale (Claude, Anthropic), impiegato per la stesura dei testi, la realizzazione dei diagrammi e l'organizzazione dei contenuti. Tutti i contenuti sono stati verificati e validati dalla docente: la responsabilità didattica e scientifica è integralmente sua. L'indicazione è fornita in ottica di trasparenza, coerentemente con le linee guida ministeriali sull'uso dell'intelligenza artificiale a scuola.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
