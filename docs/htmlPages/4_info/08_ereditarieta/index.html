@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vince il più basso · Ereditarietà in Java</title>
+  <link rel="stylesheet" href="stile.css">
+  <script src="codice.js" defer></script>
+  <script src="metodo.js" defer></script>
+  <script src="costruzione.js" defer></script>
+  <script src="prova.js" defer></script>
+</head>
+<body>
+<div class="pagina">
+
+  <nav class="indice"><a href="../../../index.html">Tutte le pagine</a></nav>
+
+  <header>
+    <p class="sopratitolo">Java · classe quarta · ereditarietà</p>
+    <h1>Vince il più basso</h1>
+    <p class="sottotitolo">Quale metodo parte quando una classe ne estende un'altra, in che ordine si costruisce un oggetto, e dieci previsioni da verificare.</p>
+  </header>
+
+  <noscript><p class="avviso">Questa pagina ha bisogno di JavaScript: senza, si vedono solo i titoli.</p></noscript>
+
+  <main>
+
+    <!-- 1. Quale metodo parte? -->
+    <section class="scheda" id="metodo" aria-labelledby="t-metodo">
+      <span class="etichetta">Polimorfismo</span>
+      <h2 id="t-metodo">Quale metodo parte?</h2>
+      <p class="intro">Scegli il tipo del riferimento, l'oggetto da creare e il metodo da chiamare. Prima rispondi da solo: compila? che cosa stampa? Poi premi <b>Compila</b> ed <b>Esegui</b> e guarda l'albero: in blu dove cerca il compilatore, in verde dove cerca la JVM.</p>
+
+      <div class="scelte" role="group" aria-label="Gerarchia da usare">
+        <button class="scelta" type="button" data-albero="animali" aria-pressed="true">Animali</button>
+        <button class="scelta" type="button" data-albero="medici" aria-pressed="false">Medici</button>
+      </div>
+
+      <div class="tracciatore">
+        <div class="colonna-albero">
+          <svg id="albero" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+          <ul class="legenda">
+            <li><span class="campione rif"></span>tipo del riferimento</li>
+            <li><span class="campione ogg"></span>classe dell'oggetto</li>
+            <li><span class="campione comp"></span>dove cerca il compilatore</li>
+            <li><span class="campione jvm"></span>dove cerca la JVM</li>
+            <li><code class="over">+vaga()</code> metodo ridefinito (override)</li>
+          </ul>
+          <details class="codice-classi">
+            <summary>Il codice delle classi</summary>
+            <pre class="codice" id="codice-classi"></pre>
+          </details>
+        </div>
+
+        <div class="colonna-prova">
+          <div class="comandi">
+            <label for="sel-tipo">Tipo del riferimento</label>
+            <select id="sel-tipo"></select>
+            <label for="sel-ogg">Oggetto creato</label>
+            <select id="sel-ogg"></select>
+            <label for="sel-metodo">Metodo chiamato</label>
+            <select id="sel-metodo"></select>
+          </div>
+
+          <p class="file-titolo">Prova.java</p>
+          <pre class="codice numerato" id="codice-prova"></pre>
+
+          <div class="bottoni">
+            <button class="btn" type="button" id="btn-compila">Compila</button>
+            <button class="btn" type="button" id="btn-esegui">Esegui</button>
+          </div>
+
+          <h3>Come ragionano compilatore e JVM</h3>
+          <ul class="ragionamento" id="ragionamento" aria-live="polite"></ul>
+
+          <h3>Console</h3>
+          <pre class="console" id="console-metodo" aria-live="polite"></pre>
+        </div>
+      </div>
+
+      <div class="esempi-blocco">
+        <h3>Da provare</h3>
+        <ul class="esempi" id="esempi"></ul>
+      </div>
+
+      <div class="chiave">
+        <p>Il tipo del riferimento decide <strong>che cosa si può chiedere</strong>. L'oggetto decide <strong>come si fa</strong>: la JVM parte dalla sua classe e sale, e vince il più basso.</p>
+      </div>
+    </section>
+
+    <!-- 2. Chi parte prima? -->
+    <section class="scheda" id="costruzione" aria-labelledby="t-costruzione">
+      <span class="etichetta">Costruttori</span>
+      <h2 id="t-costruzione">Chi parte prima?</h2>
+      <p class="intro">Ogni costruttore, come prima cosa, chiama quello della sua superclasse. Segui la costruzione un passo alla volta e guarda quando ogni campo riceve il suo valore. Poi passa all'altro oggetto e confronta la seconda riga in console.</p>
+
+      <div class="scelte" role="group" aria-label="Oggetto da costruire">
+        <button class="scelta mono" type="button" data-scenario="chirurgo" aria-pressed="true">new Chirurgo("Bianchi", "cardiochirurgia")</button>
+        <button class="scelta mono" type="button" data-scenario="famiglia" aria-pressed="false">new MedicoDiFamiglia("Verdi", true)</button>
+      </div>
+
+      <pre class="codice" id="file-main"></pre>
+
+      <div class="cantiere">
+        <div>
+          <p class="file-titolo">Medico.java</p>
+          <pre class="codice numerato" id="file-medico"></pre>
+        </div>
+        <div>
+          <p class="file-titolo" id="titolo-sotto">Chirurgo.java</p>
+          <pre class="codice numerato" id="file-sotto"></pre>
+        </div>
+      </div>
+
+      <div class="passo">
+        <p id="spiegazione" aria-live="polite"></p>
+        <div class="navigazione">
+          <button class="btn secondario" type="button" id="indietro">Indietro</button>
+          <button class="btn" type="button" id="avanti">Avanti</button>
+          <span class="contatore" id="contatore"></span>
+          <button class="btn secondario" type="button" id="ricomincia">Ricomincia</button>
+        </div>
+      </div>
+
+      <div class="stato-griglia">
+        <div class="pannello">
+          <p class="pannello-titolo">Heap</p>
+          <p class="heap-oggetto" id="titolo-oggetto"></p>
+          <div id="parti"></div>
+        </div>
+        <div class="pannello">
+          <p class="pannello-titolo">Pila delle chiamate</p>
+          <p class="piccolo">In cima chi sta lavorando, sotto chi lo aspetta.</p>
+          <ul class="pila" id="pila"></ul>
+        </div>
+        <div class="pannello">
+          <p class="pannello-titolo">Console</p>
+          <pre class="console" id="console-costruzione"></pre>
+        </div>
+      </div>
+
+      <div class="chiave">
+        <p>Si costruisce <strong>dall'alto</strong>: prima Object, poi Medico, poi Chirurgo. Ma i metodi sono già quelli dell'oggetto: un metodo chiamato nel costruttore di Medico <strong>può trovare vuoti i campi di Chirurgo</strong>.</p>
+      </div>
+    </section>
+
+    <!-- 3. Prova tu -->
+    <section class="scheda" id="prova" aria-labelledby="t-prova">
+      <span class="etichetta">Previsioni</span>
+      <h2 id="t-prova">Prova tu</h2>
+      <p class="intro">Dieci pezzi di codice nuovi. Scrivi sul quaderno che cosa succede, poi scegli: la risposta arriva subito, con il motivo in una riga.</p>
+
+      <div class="previsioni" id="previsioni"></div>
+
+      <div class="punteggio-riga">
+        <p class="punteggio" id="punteggio" aria-live="polite"></p>
+        <button class="btn secondario" type="button" id="ricomincia-prova">Ricomincia le previsioni</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="nota-ia">
+    <p>Questa pagina è stata scritta dalla docente con l'assistenza di un sistema di intelligenza artificiale (Claude, Anthropic), impiegato per la stesura dei testi, la realizzazione dei diagrammi e l'organizzazione dei contenuti. Tutti i contenuti sono stati verificati e validati dalla docente: la responsabilità didattica e scientifica è integralmente sua. L'indicazione è fornita in ottica di trasparenza, coerentemente con le linee guida ministeriali sull'uso dell'intelligenza artificiale a scuola.</p>
+  </footer>
+
+</div>
+</body>
+</html>
