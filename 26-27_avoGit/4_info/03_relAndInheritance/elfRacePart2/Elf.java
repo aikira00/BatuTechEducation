@@ -12,7 +12,9 @@ public class Elf {
     }
 
     public void work(Gift g) {
+        String curGiftState = g.getState();
         System.out.println(name + ": non so fare niente");
+        System.out.println("Il regalo : " + g.getNumber() + " passa da " + curGiftState + " a " + g.getState() );
     }
 
     @Override

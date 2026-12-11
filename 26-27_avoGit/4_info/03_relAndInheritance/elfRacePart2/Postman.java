@@ -7,13 +7,22 @@ public class Postman extends Elf {
 
     @Override
     public void work(Gift g) {
-        if (g.getState().equals("in attesa")) {
-            String text = g.readLetter();
-            System.out.println(getName() + " legge la letterina del regalo " + g.getNumber()
-                    + ": " + text);
+        String curGiftState = g.getState();
+        if (curGiftState.equals("in attesa")) {
+            boolean isLetterRead = g.readLetter();
+            String text = g.getGiftTextLetter();
+            if(isLetterRead){
+                System.out.println(getName() + " legge la letterina del regalo " + g.getNumber()
+                        + ": " + text);
+            }
+            else{
+                System.out.println(getName() + " ha provato a leggere la letterina del regalo " + g.getNumber()
+                        + ": " + text + " MA QUALCOSA NON VA!!! QUI LANCEREI ECCEZIONE/ERRORE");
+            }
         } else {
             System.out.println(getName() + ": non tocca a me");
         }
+        System.out.println("Il regalo : " + g.getNumber() + " passa da " + curGiftState + " a " + g.getState() );
     }
 
     @Override

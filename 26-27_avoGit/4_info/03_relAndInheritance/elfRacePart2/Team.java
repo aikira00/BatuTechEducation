@@ -2,110 +2,129 @@ package elfRacePart2;
 
 public class Team {
     private String name;
+
+    private static final int NUM_ELF =  4;
+
+    //informazioni per gli elfi
     private Elf[] elves;
-    private int count;
-    private Gift[] gifts;
-    private int giftCount;
+    private int countElf;
+    // informazioni sui regali
+    //nell'array ci sono regali pronti, regalo corrente e regali da fare... si potevano
+    //usare più array e gestire spostamenti
+    private Gift[] giftsToPrepare;
+    private int countGiftToDo;
+    private int countGiftDone;
+    private int nextGiftToDo;
+    //turno
     private int turns;
 
     public Team(String name, int numberOfGifts) {
         this.name = name;
-        this.elves = new Elf[4];          // al massimo 4 elfi
-        this.count = 0;
+        this.elves = new Elf[NUM_ELF];          // al massimo 4 elfi
+        this.countElf = 0;
         if (numberOfGifts > 0) {
-            this.gifts = new Gift[numberOfGifts];
+            this.giftsToPrepare = new Gift[numberOfGifts];
         } else {
             System.out.println(name + ": numero di regali non valido, ne aspetto 1");
-            this.gifts = new Gift[1];
+            this.giftsToPrepare = new Gift[1];
+
         }
-        this.giftCount = 0;               // i regali nascono quando arrivano le letterine
+
+        this.nextGiftToDo = 0;
         this.turns = 0;
+        this.countGiftDone = 0;
+        this.countGiftToDo = 0;
     }
 
     public String getName() {
         return name;
     }
 
-    public void add(Elf e) {
-        if (count == elves.length) {
+    public void addTeamMember(Elf e) {
+        if (countElf == elves.length) {
             System.out.println(name + ": squadra piena, " + e.getName() + " resta fuori");
         } else {
-            elves[count] = e;
-            count++;
+            elves[countElf] = e;
+            countElf++;
         }
     }
 
-    // la letterina arriva e la squadra crea subito il regalo, con il numero 1, 2, 3, …
-    public void receive(Letter l) {
-        if (giftCount == gifts.length) {
+    public void receiveLetter(Letter l) {
+
+        if (countGiftToDo < giftsToPrepare.length){
+            Gift g = new Gift(countGiftToDo + 1, l);   // il contatore parte da 0, i regali da 1
+        giftsToPrepare[countGiftToDo] = g;
+        countGiftToDo++;
+        }
+        else{
             System.out.println(name + ": non aspetto altri regali, una letterina resta fuori");
-        } else {
-            gifts[giftCount] = new Gift(giftCount + 1, l);
-            giftCount++;
         }
     }
 
-    // il primo regalo non ancora pronto; null se sono tutti pronti
-    private Gift nextGift() {
-        for (int i = 0; i < giftCount; i++) {
-            if (!gifts[i].isReady()) {
-                return gifts[i];
+    public void playTurn(){
+        Gift curWorkingGift = null;
+
+        if(!isFinished() && giftsToPrepare[nextGiftToDo] != null){
+            //qui si potrebbe implementare una logica più efficiente
+            //lavoro sul primo regalo che ha lo stato compatibile con elfo
+            //metodo privato che cerca primo regalo con un certo stato
+            curWorkingGift = giftsToPrepare[nextGiftToDo];
+            System.out.println(name + ":");
+
+            //continuo a lavorare su regalo corrente
+            //alla fine il regalo potrebbe essere pronto oppure no
+            for(int i = 0; i< countElf; i++){
+                System.out.print("  ");
+                elves[i].work(curWorkingGift);
             }
+
+            //mando avanti contatori quando regalo completato
+            if (curWorkingGift.getState().equals("pronto")){
+                this.countGiftDone++;
+                this.nextGiftToDo ++;
+            }
+            this.turns++; //nei turni dopo non gioca più e ricorda quando ha finito
         }
-        return null;
+        //squadra finita: non gioca e non stampa niente
+
+
+    }
+
+    public int getTurns() {
+        return this.turns;
+    }
+
+    public int getCountGiftDone(){
+        return this.countGiftDone;
     }
 
     public boolean isFinished() {
-        return readyCount() == gifts.length;   // tutti quelli che aspettava
-    }
-
-    public int readyCount() {
-        int ready = 0;
-        for (int i = 0; i < giftCount; i++) {
-            if (gifts[i].isReady()) {
-                ready++;
-            }
-        }
-        return ready;
+        return countGiftDone == giftsToPrepare.length; // tutti quelli che doveva fare la squadra
     }
 
     // Babbo Natale ritira i regali: un array nuovo, solo quelli pronti
     public Gift[] deliver() {
-        Gift[] sack = new Gift[readyCount()];
+        Gift[] sack = new Gift[this.countGiftDone];
         int n = 0;
-        for (int i = 0; i < giftCount; i++) {
-            if (gifts[i].isReady()) {
-                sack[n] = gifts[i];
+        for (int i = 0; i < giftsToPrepare.length; i++) {
+            if (giftsToPrepare[i] != null && giftsToPrepare[i].isReady()) {
+                sack[n] = giftsToPrepare[i];
                 n++;
             }
         }
         return sack;
     }
 
-    public void playTurn() {
-        if (!isFinished()) {
-            turns++;
-            System.out.println(name + ":");
-            for (int i = 0; i < count; i++) {
-                Gift g = nextGift();          // per ogni elfo, di nuovo
-                if (g != null) {
-                    System.out.print("  ");
-                    elves[i].work(g);
-                }
-            }
-        }
-    }
-
     @Override
     public String toString() {
         String s = name + " [";
-        for (int i = 0; i < count; i++) {
+        for (int i = 0; i < this.countElf; i++) {
             if (i > 0) {
                 s = s + ", ";
             }
-            s = s + elves[i];
+            s = s + elves[i]; //non è molto efficiente, bisognerebbe fare string builder
         }
-        s = s + "]: " + readyCount() + " regali pronti su " + gifts.length;
+        s = s + "]: " + countGiftDone + " regali pronti su " + this.countGiftToDo;
         if (isFinished()) {
             s = s + ", finito al turno " + turns;
         }
