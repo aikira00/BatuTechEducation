@@ -159,17 +159,22 @@ footer p{max-width:none}
 .panels{grid-template-columns:1fr}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));align-items:stretch;gap:14px}
 @media (min-width:880px){.panel.lime .items{grid-template-columns:repeat(6,1fr)}.panel.lime .item{grid-column:span 2}.panel.lime .item:nth-child(n+4){grid-column:span 3}}
-/* liceo o tecnico: confronto a righe */
-.vs{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.vs-row{display:grid;grid-template-columns:190px 1fr 1fr;gap:8px 12px;align-items:stretch}
-.vs-k{font-family:var(--display);font-weight:700;font-size:1rem;margin:0;padding:12px 0;align-self:start}
-.vs-c{min-width:0;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:10px 14px;font-size:.95rem}
-.vs-head .vs-c{background:var(--soft);border:2px solid var(--c);border-top-width:8px;padding:12px 14px}
-.vs-head h3{font-size:1.1rem;margin:0}
-.vs-head h3 small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--muted);margin-top:2px}
-.vs-who{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* liceo o tecnico: figura degli sbocchi e confronto a fisarmonica */
+.lt-h{margin:24px 0 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dopo{--c:var(--line);--soft:var(--surface);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dopo-r{display:grid;grid-template-columns:minmax(0,1.3fr) 32px repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.dopo-s{background:var(--soft);border:2px solid var(--c);border-radius:12px;padding:10px 14px;font-family:var(--display);font-weight:700}
+.dopo-s small{display:block;font-family:var(--body);font-weight:500;font-size:.8rem;color:var(--muted)}
+.dopo-a{align-self:center;text-align:center;font-family:var(--mono);font-size:1.4rem;color:var(--muted)}
+.dopo-d{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px;font-family:var(--display);font-weight:600;font-size:.95rem}
+.dopo-u{grid-column:3}.dopo-i{grid-column:4}.dopo-l{grid-column:5}
+.vs-d{margin-top:8px}
+.vs-p{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:16px}
+.vs-c{min-width:0;background:var(--soft);border:2px solid var(--c);border-radius:12px;padding:10px 14px;font-size:.95rem}
+.vs-who{display:block;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .spot.vs-end>div{flex:1 1 420px}
-@media (max-width:640px){.vs-row{grid-template-columns:1fr 1fr}.vs-k{grid-column:1/-1;padding:8px 0 0}.vs-head .vs-k{display:none}.vs-who{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;display:block;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}}
+@media (max-width:640px){.dopo-r{grid-template-columns:repeat(3,minmax(0,1fr))}.dopo-s{grid-column:1/-1}.dopo-a{display:none}.dopo-u{grid-column:1}.dopo-i{grid-column:2}.dopo-l{grid-column:3}.vs-p{grid-template-columns:1fr}}
 </style>
 
 <div class="wrap">
@@ -223,15 +228,22 @@ footer p{max-width:none}
 <section id="liceo-tecnico">
   <h2>Liceo Scienze applicate o Tecnico informatico?</h2>
   <p>All'Avogadro ci sono tutti e due: entrambi hanno l'informatica e le materie scientifiche, ma con pesi e obiettivi diversi.</p>
+  <h3 class="lt-h">Dopo la scuola superiore</h3>
+  <ul class="dopo">
+    <li class="dopo-r cyan"><span class="dopo-s">Licei<small>tra cui lo Scientifico Scienze applicate</small></span><span class="dopo-a" aria-hidden="true">→</span><span class="sr">preparano a:</span><span class="dopo-d dopo-u">Università</span></li>
+    <li class="dopo-r lime"><span class="dopo-s">Istituti tecnici<small>tra cui Informatica</small></span><span class="dopo-a" aria-hidden="true">→</span><span class="sr">preparano a:</span><span class="dopo-d dopo-u">Università</span><span class="dopo-d dopo-i">ITS Academy</span><span class="dopo-d dopo-l">Mondo del lavoro</span></li>
+    <li class="dopo-r"><span class="dopo-s">Istituti professionali</span><span class="dopo-a" aria-hidden="true">→</span><span class="sr">preparano a:</span><span class="dopo-d dopo-i">ITS Academy</span><span class="dopo-d dopo-l">Mondo del lavoro</span></li>
+  </ul>
+  <p class="note">Con qualsiasi diploma di cinque anni ci si può iscrivere all'università e agli ITS Academy: la figura mostra le strade per cui ogni scuola prepara.</p>
+  <h3 class="lt-h">Il confronto, voce per voce</h3>
   <div class="vs">
-    <div class="vs-row vs-head"><div class="vs-k"></div><div class="vs-c cyan"><h3>Liceo scientifico<small>opzione Scienze applicate</small></h3></div><div class="vs-c lime"><h3>Tecnico<small>Informatica</small></h3></div></div>
-    <div class="vs-row"><h4 class="vs-k">Che scuola è</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>Liceo scientifico: preparazione generale e scientifica, con l'informatica tra le materie.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Istituto tecnico: l'informatica è la materia d'indirizzo, dalla prima alla quinta.</div></div>
-    <div class="vs-row"><h4 class="vs-k">Informatica</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>2 ore a settimana, tutti gli anni.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>4 ore in prima e seconda; 13 in terza e quarta, in quattro materie; 9 in quinta.</div></div>
-    <div class="vs-row"><h4 class="vs-k">Matematica e scienze</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>Matematica 4 o 5 ore; fisica 2 o 3; scienze naturali da 3 a 5. In più filosofia, disegno e storia dell'arte.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Matematica 3 o 4 ore; nel biennio fisica, chimica, biologia e scienze della Terra in un'unica materia, Scienze sperimentali (4 o 5 ore).</div></div>
-    <div class="vs-row"><h4 class="vs-k">Laboratorio</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>Attività frequenti nei laboratori dell'istituto.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Ore con due docenti, il teorico e l'insegnante tecnico-pratico: 5 a settimana nel biennio, 8 o 9 nel triennio.</div></div>
-    <div class="vs-row"><h4 class="vs-k">Orario</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>27 ore a settimana nel biennio, dal lunedì al venerdì; 30 nel triennio, dal lunedì al sabato.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>32 ore a settimana (30 in quinta), dal lunedì al sabato, con almeno un rientro pomeridiano.</div></div>
-    <div class="vs-row"><h4 class="vs-k">Scuola-lavoro (FSL)</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>90 ore nel triennio.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>150 ore nel triennio, con corsi certificati e aziende del settore.</div></div>
-    <div class="vs-row"><h4 class="vs-k">Dopo il diploma</h4><div class="vs-c cyan"><span class="vs-who">Liceo</span>Pensato per l'università, soprattutto nelle facoltà scientifiche e tecnologiche.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Tre strade: lavoro, università (qualsiasi facoltà), ITS Academy.</div></div>
+    <details class="vs-d"><summary>Che scuola è</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>Liceo scientifico: preparazione generale e scientifica, con l'informatica tra le materie.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Istituto tecnico: l'informatica è la materia d'indirizzo, dalla prima alla quinta.</div></div></details>
+    <details class="vs-d"><summary>Informatica</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>2 ore a settimana, tutti gli anni.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>4 ore in prima e seconda; 13 in terza e quarta, in quattro materie; 9 in quinta.</div></div></details>
+    <details class="vs-d"><summary>Matematica e scienze</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>Matematica 4 o 5 ore; fisica 2 o 3; scienze naturali da 3 a 5. In più filosofia, disegno e storia dell'arte.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Matematica 3 o 4 ore; nel biennio fisica, chimica, biologia e scienze della Terra in un'unica materia, Scienze sperimentali (4 o 5 ore).</div></div></details>
+    <details class="vs-d"><summary>Laboratorio</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>Attività frequenti nei laboratori dell'istituto.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Ore con due docenti, il teorico e l'insegnante tecnico-pratico: 5 a settimana nel biennio, 8 o 9 nel triennio.</div></div></details>
+    <details class="vs-d"><summary>Orario</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>27 ore a settimana nel biennio, dal lunedì al venerdì; 30 nel triennio, dal lunedì al sabato.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>32 ore a settimana (30 in quinta), dal lunedì al sabato, con almeno un rientro pomeridiano.</div></div></details>
+    <details class="vs-d"><summary>Scuola-lavoro (FSL)</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>90 ore nel triennio.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>150 ore nel triennio, con corsi certificati e aziende del settore.</div></div></details>
+    <details class="vs-d"><summary>Dopo il diploma</summary><div class="vs-p"><div class="vs-c cyan"><span class="vs-who">Liceo</span>Pensato per l'università, soprattutto nelle facoltà scientifiche e tecnologiche.</div><div class="vs-c lime"><span class="vs-who">Tecnico</span>Tre strade: lavoro, università (qualsiasi facoltà), ITS Academy.</div></div></details>
   </div>
   <p class="note">Ore a settimana dai quadri orari sul sito della scuola; per il tecnico, quadro della riforma (DM 29/2026).</p>
   <div class="spot yellow vs-end" style="margin-top:14px">
