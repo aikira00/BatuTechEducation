@@ -5,28 +5,27 @@ import java.io.IOException;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.InetAddress;
-import java.net.SocketException;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class UDPExampleClient {
+public class UDPExampleServer {
     public static void main(String[] args) {
 
-        try(DatagramSocket ds = new DatagramSocket()){
-            String s = JOptionPane.showInputDialog("Inserisci la stringa da mandare");
-            byte[] buf = s.getBytes(StandardCharsets.UTF_8);
-            DatagramPacket packet = new DatagramPacket(buf, 0, buf.length, InetAddress.getByName("127.0.0.1"), 60000);
+        try(DatagramSocket ds = new DatagramSocket(60000)){
+            DatagramPacket packet;
+            byte[] buf =new byte[255];
+            String s;
             while(true){
-                ds.send(packet);
-                buf = new byte[255];
                 packet = new DatagramPacket(buf, buf.length);
                 ds.receive(packet);
-                JOptionPane.showMessageDialog(null, new String(packet.getData(), 0, buf.length));
-                s = JOptionPane.showInputDialog("Inserire la stringa da inviare");
-                buf = s.getBytes();
-                packet = new DatagramPacket(buf, 0, buf.length, packet.getAddress(), packet.getPort());
 
+                s = new String(packet.getData(), 0, packet.getLength()).toUpperCase();
+                buf = s.getBytes();
+
+                packet = new DatagramPacket(buf, 0, buf.length, packet.getAddress(), packet.getPort());
+                ds.send(packet);
             }
         }
         catch(IOException exIO){
