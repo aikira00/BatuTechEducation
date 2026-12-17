@@ -53,7 +53,7 @@ check("4a con INTERSECT", """
 SELECT APICOLTORE.codice_fiscale, APICOLTORE.cognome, APICOLTORE.nome
 FROM APICOLTORE JOIN APIARIO ON APIARIO.codice_fiscale = APICOLTORE.codice_fiscale
 JOIN MIELE ON MIELE.denominazione = APIARIO.denominazione_miele
-WHERE MIELE.tipologia = 'DOP'
+WHERE MIELE.nome_tipologia = 'DOP'
 INTERSECT
 SELECT APICOLTORE.codice_fiscale, APICOLTORE.cognome, APICOLTORE.nome
 FROM APICOLTORE JOIN APIARIO ON APIARIO.codice_fiscale = APICOLTORE.codice_fiscale
@@ -72,10 +72,15 @@ attesi_star = {"Abruzzo": 10, "Basilicata": 1, "Calabria": 5, "Campania": 8, "Em
 check("4b con COUNT(*)", S2[2].replace("COUNT(APIARIO.codice)", "COUNT(*)"), 20,
       lambda r: ({x[0]: int(x[1]) for x in r} == attesi_star, "VdA 3, Calabria 5, come da tabella"))
 
-check("4c (02_SOL, YEAR(CURDATE())-1)", S2[3], 3,
-      lambda r: (sorted(map(tuple, r)) == [("DOP", "891.15"), ("nazionale", "59880.77"), ("regionale", "4948.52")],
-                 "kg uguali al riepilogo"))
-check("4c nel 2026", S2[3].replace("YEAR(CURDATE()) - 1", "2026"), 4,
+check("4c (02_SOL, 2025)", S2[3], 4,
+      lambda r: (sorted(map(tuple, r)) == [("DOP", "891.15"), ("nazionale", "59880.77"), ("regionale", "4948.52"),
+                                           ("territoriale", "0.00")], "kg uguali al riepilogo, territoriale 0.00"))
+check("4c anno nel WHERE", S2[3].replace("\n                    AND PRODUZIONE.anno = 2025", "")
+      .replace("GROUP BY", "WHERE PRODUZIONE.anno = 2025\nGROUP BY"), 3)
+check("4c con JOIN", S2[3].replace("LEFT JOIN", "JOIN"), 3)
+check("4c senza COALESCE", S2[3].replace("COALESCE(SUM(PRODUZIONE.quantita), 0)", "SUM(PRODUZIONE.quantita)"), 4,
+      lambda r: (["territoriale", "NULL"] in r, "territoriale NULL"))
+check("4c nel 2026", S2[3].replace("anno = 2025", "anno = 2026"), 4,
       lambda r: (["territoriale", "1150.50"] in r, "territoriale 1150.50"))
 
 # ---------- 03_SOL ----------
@@ -98,8 +103,6 @@ check("L4 solo prima SELECT", S3[3].split("UNION")[0], 144)
 check("A1 (03_SOL)", S3[4], 1,
       lambda r: (r[0] == ["65720.44", "435.2", "0.00", "1850.00", "151"], " ".join(r[0])))
 check("A2 (03_SOL)", S3[5], 6, lambda r: (r[0][0] == "2021", "parte dal 2021"))
-check("A2 da ANNO con LEFT JOIN", """SELECT ANNO.anno, SUM(PRODUZIONE.quantita), COUNT(PRODUZIONE.codice_apiario)
-FROM ANNO LEFT JOIN PRODUZIONE ON PRODUZIONE.anno = ANNO.anno GROUP BY ANNO.anno""", 7)
 check("A3 (03_SOL)", S3[6], 55, lambda r: (any(x[1] == "Lombardi" and x[3] == "0.00" for x in r), "Lombardi 0.00"))
 check("A3 GROUP BY solo cognome, nome", """SELECT APICOLTORE.cognome, APICOLTORE.nome, SUM(PRODUZIONE.quantita)
 FROM APICOLTORE JOIN APIARIO ON APIARIO.codice_fiscale = APICOLTORE.codice_fiscale

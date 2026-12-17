@@ -27,9 +27,15 @@ CREATE TABLE COMUNE (
     FOREIGN KEY (sigla_provincia) REFERENCES PROVINCIA(sigla)
 );
 
+CREATE TABLE TIPOLOGIA (
+    nome VARCHAR(20) PRIMARY KEY,
+    descrizione VARCHAR(200) NOT NULL
+);
+
 CREATE TABLE MIELE (
     denominazione VARCHAR(60) PRIMARY KEY,
-    tipologia ENUM('nazionale', 'regionale', 'territoriale', 'DOP') NOT NULL
+    nome_tipologia VARCHAR(20) NOT NULL,
+    FOREIGN KEY (nome_tipologia) REFERENCES TIPOLOGIA(nome)
 );
 
 CREATE TABLE APICOLTORE (
@@ -56,17 +62,12 @@ CREATE TABLE APIARIO (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE ANNO (
-    anno SMALLINT UNSIGNED PRIMARY KEY
-);
-
 CREATE TABLE PRODUZIONE (
     codice_apiario VARCHAR(10),
     anno SMALLINT UNSIGNED,
     quantita DECIMAL(8,2) NOT NULL CHECK (quantita >= 0),
     PRIMARY KEY (codice_apiario, anno),
-    FOREIGN KEY (codice_apiario) REFERENCES APIARIO(codice),
-    FOREIGN KEY (anno) REFERENCES ANNO(anno)
+    FOREIGN KEY (codice_apiario) REFERENCES APIARIO(codice)
 );
 
 -- REGIONE
@@ -290,8 +291,15 @@ INSERT INTO COMUNE (codice, nome, sigla_provincia) VALUES
 ('028004', 'Padova', 'PD'),
 ('028006', 'Teolo', 'PD');
 
+-- TIPOLOGIA
+INSERT INTO TIPOLOGIA (nome, descrizione) VALUES
+('nazionale', 'Miele prodotto in tutto il territorio italiano'),
+('regionale', 'Miele legato al territorio di una regione'),
+('territoriale', 'Miele legato a una zona più piccola di una regione'),
+('DOP', 'Miele a Denominazione di Origine Protetta, con disciplinare di produzione');
+
 -- MIELE
-INSERT INTO MIELE (denominazione, tipologia) VALUES
+INSERT INTO MIELE (denominazione, nome_tipologia) VALUES
 ('Millefiori', 'nazionale'),
 ('Acacia', 'nazionale'),
 ('Castagno', 'nazionale'),
@@ -317,71 +325,71 @@ INSERT INTO MIELE (denominazione, tipologia) VALUES
 
 -- APICOLTORE
 INSERT INTO APICOLTORE (codice_fiscale, nome, cognome, email, sito_web, username, password_hash) VALUES
-('CNINCL81H11Z996S', 'Nicola', 'Ciani', 'nicola.ciani@example.com', NULL, 'nciani', '$2y$10$AtF2tMVYRdxh6.9osZGaW.PIu654QgGlwFzFH33jphvOv7eyy3H9a'),
-('DSTMSM62C12Z944G', 'Massimo', 'Di Stefano', 'massimo.distefano@example.com', 'https://www.apicolturadistefano.example', 'mdistefano', '$2y$10$PI837o.AnYfoliluBWKkc.aQv.YKMF8vBNDRpFDebYsOloi1PkbfK'),
-('RGHFRC96D45Z938J', 'Federica', 'Righi', 'federica.righi@example.net', 'https://www.federicarighimiele.example', 'frighi', '$2y$10$2HbXE1ScwTIA3pfnbggLoeu/dSTv9j059Spxsq5nmFVIjXr/JF6uy'),
-('FRRGRG63L19Z929P', 'Giorgio', 'Ferrari', 'giorgio.ferrari@example.org', NULL, 'gferrari', '$2y$10$ga3cxiroEf5ocmlL3v6Tt.RiKG.zDc.Mh70oh.vgNr7KaNnBedpKu'),
-('MSRSLV80S51Z919J', 'Silvia', 'Moser', 'silvia.moser@example.net', NULL, 'smoser', '$2y$10$6i5Q.4D97wGo/AvFqj9GNuigSLJ0dtQ9z.4mSnXm8h6o0oAuEI5le'),
-('GNTBRN76C16Z985T', 'Bruno', 'Gentile', 'bruno.gentile@example.com', NULL, 'bgentile', '$2y$10$IwRk904ow4LY8i8uqYj09OqzcyNlKI3BuPj45wn1rmwf0Abr666dy'),
-('CCCDVD87D02Z986F', 'Davide', 'Cecchi', 'davide.cecchi@example.net', 'https://www.apicolturacecchi.example', 'dcecchi', '$2y$10$aigfv0Z2XnkWiUv7fN8mMe624RM8G5ckju/CjbOQlA7SrFHY/PUkO'),
-('LNZGCM93C15Z914G', 'Giacomo', 'Lenzi', 'giacomo.lenzi@example.com', 'https://www.giacomolenzimiele.example', 'glenzi', '$2y$10$BFfLc5M2nZQTm6ae2Vzv9.b683oYEsg1sU8eZCLq/2O/3uwkIOgCO'),
-('PRDPLA58R01Z992F', 'Paolo', 'Parodi', 'paolo.parodi@example.org', 'https://www.mieleparodi.example', 'pparodi', '$2y$10$tC6lqbq3DipdgshhKKDewu84gPeKLLDAWudIxvkTG72nplWSt3y9G'),
-('DNEMTN92M44Z922T', 'Martina', 'Deiana', 'martina.deiana@example.net', NULL, 'mdeiana', '$2y$10$ZrEC7zYKgUVVYh69uOGUae1nlFfMpN1ITGU2UkABWmK4p83cVIfT2'),
-('PRSSLV76B57Z919G', 'Silvia', 'Piras', 'silvia.piras@example.net', NULL, 'spiras', '$2y$10$3n8B.Wko7RdYNq/w7kbrwOHWZWid9XxhDlOvZSI1PTQJ5UG4kzyQ6'),
-('BNCGLI84B43Z998O', 'Giulia', 'Bianchi', 'giulia.bianchi84@example.com', NULL, 'gbianchi84', '$2y$10$a1kqGwYpc5HPcDKVHnS5xOtgQUGQpLa5A9FRRqTxWLH.ufziyOuc2'),
-('RNDCLD56A12Z948C', 'Claudio', 'Rinaudo', 'claudio.rinaudo@example.org', NULL, 'crinaudo', '$2y$10$UecPT1d6s3pqekcFddVFq.TCStHSNxsoaSjS7JA5cS65s4QkxYsq6'),
-('LMBVIO59M04Z995F', 'Ivo', 'Lombardi', 'ivo.lombardi@example.net', NULL, 'ilombardi', '$2y$10$DNK9UY4rMnI2Pk0Fsi4DD.b7RMwgMwh/d3YzfodScpHSRh8eNfbpy'),
-('PNNGCM79M08Z985H', 'Giacomo', 'Pinna', 'giacomo.pinna@example.org', 'https://www.apicolturapinna.example', 'gpinna', '$2y$10$9cIgXEN1dnBSU9X/ywaap.j0j2HFO28jnJtFjDUOXVhS5EnXSGRNq'),
-('FAEGLI64P23Z951S', 'Gioele', 'Faè', 'gioele.fae@example.net', 'https://www.apifae.example', 'gfae', '$2y$10$8POekaCVmYb10InvUJdcn.mX8cB0xEPDDt.w6AXCaH62HQNAXz4bO'),
-('BNCGLI99H45Z944D', 'Giulia', 'Bianchi', 'giulia.bianchi99@example.com', NULL, 'gbianchi99', '$2y$10$7vQ0c2z0Gj8Yvrqyzk.Gvub7s1y80CGIuJ/Kasb6qwvIH0KEcJ4IG'),
-('CSTLSE65B61Z934S', 'Elisa', 'Costa', 'elisa.costa@example.org', 'https://www.apicolturacosta.example', 'ecosta', '$2y$10$wzxKjwltniuXY7RgNVEF1eesM5J9J2BJCHFOoyYnYiBSEmqy.RVTe'),
-('CNTRRT95T03Z966I', 'Roberto', 'Conti', 'roberto.conti@example.com', NULL, 'rconti', '$2y$10$3Br1cyxyI4t4kftQAu0HQe0.wyiD6BqzX1AuIEqVaSF2hDy4RsLzu'),
-('TMSSLV78C53Z946G', 'Silvia', 'Tomasin', 'silvia.tomasin@example.org', NULL, 'stomasin', '$2y$10$NVnC41IX/PNdKseRYXiIR.UT.OkTUXB.8vVhvmyG5rHXHgprvjqlq'),
-('VLLNDA61C52Z967P', 'Nadia', 'Villa', 'nadia.villa@example.com', 'https://www.apicolturavilla.example', 'nvilla', '$2y$10$KD8OxIYoWgCfgFWBVlF/I.WsgqNdg31DlGx0QirjHidY.p/N7we.K'),
-('MRTFNC66D07Z929I', 'Franco', 'Martini', 'franco.martini@example.com', NULL, 'fmartini', '$2y$10$wNfJtsYGbQuBAWk4.RpqjOHTgQgSf8e5ChXJnvr31dQ/9afcdbSjq'),
-('GLTLNE98D60Z985D', 'Elena', 'Galeotti', 'elena.galeotti@example.org', NULL, 'egaleotti', '$2y$10$MuMyTV45yKOzQ49r4VD/.OuoYThkcTc3FwhaK9tK2RABb55wJ/GCG'),
-('DNGNCL68E13Z905H', 'Niccolò', 'D''Angelo', 'niccolo.dangelo@example.org', 'https://www.apicolturadangelo.example', 'ndangelo', '$2y$10$DyKqpL0/nWIHZifyt0tqj.RNP0ewijWvkz99O1Q1SM12TY0ywpfxi'),
-('ZNRBRC88C42Z972Y', 'Beatrice', 'Zanier', 'beatrice.zanier@example.com', 'https://www.apizanier.example', 'bzanier', '$2y$10$LO1ASloN0iZdq5d.4sIOJuBs3ua0pyZtnavro9BI6wLtCx9cPxd66'),
-('LNZFRC94D56Z946Q', 'Federica', 'Lenzi', 'federica.lenzi@example.com', 'https://www.mielelenzi.example', 'flenzi', '$2y$10$vAmPLBcsRs1.v8rYL/POFuUiuX3BU4yC1ymBxcp0ShHDMVv3u0Tqi'),
-('GRDTMS70B04Z934W', 'Tommaso', 'Giordano', 'tommaso.giordano@example.com', NULL, 'tgiordano', '$2y$10$aIcPydEwMg0pNkO3wtxOUelwmIsmZaCnZ1sP3y3qtKNHoybjyCWh2'),
-('CNGMSM87T22Z965Z', 'Massimo', 'Cingolani', 'massimo.cingolani@example.net', 'https://www.apicolturacingolani.example', 'mcingolani', '$2y$10$.PpLj5GuLwR5waXoPoCuSuLZWwSp0MbzJgIexnZXAEdfixR.qIyFW'),
-('GRCPTR94T28Z952R', 'Pietro', 'Greco', 'pietro.greco@example.net', NULL, 'pgreco', '$2y$10$v9d9c/Vu9DUZii9wpooBduV0E1mbkwgXnvQdR9671law.BTU63EOW'),
-('FMGCHR95P62Z935W', 'Chiara', 'Fumagalli', 'chiara.fumagalli@example.com', 'https://www.apifumagalli.example', 'cfumagalli', '$2y$10$0.i4adfuVdZbBVoi5BSh/eUgoB0.WtFL7vuEGpOkfPuj/IOiRFYdW'),
-('BRBGUO57E13Z946Z', 'Ugo', 'Barbieri', 'ugo.barbieri@example.org', 'https://www.mielebarbieri.example', 'ubarbieri', '$2y$10$KSNH3y.SfjZWxFZrg4vIQ.gnMfWg9E.0h1jc1oUL6GE0gTNpx/Bhy'),
-('STRMRC69M05Z979I', 'Marco', 'Strippoli', 'marco.strippoli@example.org', NULL, 'mstrippoli', '$2y$10$XBLxKLu5r0duxkPaKN9SC.yTFKlT1pY0TCLXBFZ9KARhDhF3kfMYK'),
-('BRTSRA65S43Z915E', 'Sara', 'Bertolini', 'sara.bertolini@example.com', 'https://www.apibertolini.example', 'sbertolini', '$2y$10$4323f684lqD1keP59SZG0uiL.IUo2DzRKOioMZDec.U.j6z8AnVE2'),
-('RSSMRA71R05Z947I', 'Mario', 'Rossi', 'mario.rossi71@example.org', NULL, 'mrossi71', '$2y$10$c60WD.U7AFvPborUedJ7oeQlcUruuu0We9XGhoy8OzesLnyM4vTo6'),
-('SLAGPP90R19Z986M', 'Giuseppe', 'Sala', 'giuseppe.sala@example.com', NULL, 'gsala', '$2y$10$oyWjc125GLrIJxJRiJ29v.VSJGxY.Wbc5UsFi6QM6Jl50lEQPajYy'),
-('TFFNCL58M25Z945W', 'Nicola', 'Toffolo', 'nicola.toffolo@example.net', NULL, 'ntoffolo', '$2y$10$quKGMcC8t4NIq/dw3GDRjOEXZvmMV8BtUzbxaJGY2/ioYENIq80i6'),
-('LPRDNL59H43Z991K', 'Daniela', 'Lo Presti', 'daniela.lopresti@example.net', NULL, 'dlopresti', '$2y$10$Tyy9v.qC4VEXtwGu65BiWOhYe4HHbELKz0oKCTsEuZ.CQRMH4UHDG'),
-('ZNLPLA61R47Z901U', 'Paola', 'Zanella', 'paola.zanella@example.net', 'https://www.apicolturazanella.example', 'pzanella', '$2y$10$EPk/3EK/opkGbsPqiETNyeCAp1aq0VV18FSN1qVQ7VTiYI7WwFH0K'),
-('SCDSLV76R55Z980M', 'Silvia', 'Scuderi', 'silvia.scuderi@example.org', NULL, 'sscuderi', '$2y$10$5vp6MPy5uz.jFOiZ1gJv2OaZKw5xkaHgiRpdd0/ZVhdnlelM/8qQK'),
-('SNNNTN63L18Z926I', 'Antonio', 'Sanna', 'antonio.sanna@example.com', 'https://www.mielesanna.example', 'asanna', '$2y$10$H7O0lsYkI78h7kvJjl1fPOpflfqzaeNjE6G5YE4h8ULAgWNwdLnpy'),
-('RSSSVT86S09Z923Q', 'Salvatore', 'Russo', 'salvatore.russo@example.com', NULL, 'srusso', '$2y$10$FStZCv8UK5BZSJ3NnIQdkO4EsBc91JZhAhRu9EuR.y7KG2J00QZXK'),
-('GLLSFN66P01Z962Z', 'Stefano', 'Galli', 'stefano.galli@example.com', 'https://www.mielegalli.example', 'sgalli', '$2y$10$JSpNz1WEW2f46Hr1soVQN.dZmFgN10IQ.zcUkfPvfCRRwcjtRD1t.'),
-('TMSGRG72L60Z949D', 'Giorgia', 'Tomasin', 'giorgia.tomasin@example.com', NULL, 'gtomasin', '$2y$10$AFvb.kZ1MGHo3ydI8gn0n.0j9Ng3YH49bUnCr70ubgq6GvssWYUjG'),
-('NNCFBA72R05Z998B', 'Fabio', 'Innocenti', 'fabio.innocenti@example.org', 'https://www.apicolturainnocenti.example', 'finnocenti', '$2y$10$7UPKI3qqwxRWmgW.o97g4Oo0ZUgf2l2o2y8x4i/SOhUbySRJTNxPS'),
-('GLLGPP64M20Z952U', 'Giuseppe', 'Gallo', 'giuseppe.gallo@example.net', NULL, 'ggallo', '$2y$10$FulVG/gsKniN1VoyLf58zuFvAJt4RfXs0YVWWYj/fEMSY/dW4U93q'),
-('DLLSMN71C09Z902K', 'Simone', 'Dell''Orto', 'simone.dellorto@example.net', NULL, 'sdellorto', '$2y$10$j/qwicpbMSdMKP.PwJ2Bye/TiqfeiTPxr/YIOXl6n53yH7V5eEtCm'),
-('PPPMTN73E56Z979B', 'Martina', 'Pappalardo', 'martina.pappalardo@example.com', 'https://www.martinapappalardomiele.example', 'mpappalardo', '$2y$10$/S4tpPhXs4Vc6Oa8RP44xukfqzyLNM98a90BHDgdVoSQ1g0wJ.0tG'),
-('FRLFNC92T27Z997H', 'Francesco', 'Furlan', 'francesco.furlan@example.net', 'https://www.apifurlan.example', 'ffurlan', '$2y$10$.nBns5sKznZCta4uQBsp7ObPFLytISptP8ihXNjmUxOHyaAdCqnFW'),
-('RGHMSM94S04Z944Q', 'Massimo', 'Righi', 'massimo.righi@example.org', NULL, 'mrighi', '$2y$10$HC/n9v4vbqdfxNoxdaIkAuk4mJGGVMrBUcZlgVfHvILm5itY66jhO'),
-('BRMLCU87L03Z962J', 'Luca', 'Brambilla', 'luca.brambilla@example.org', 'https://www.mielebrambilla.example', 'lbrambilla', '$2y$10$gqmVkkBHzBw0YOy2vE6iXuMXuEEH9KM7GX79Ps5FnhVCU27UCZgeq'),
-('DFLBRC80D50Z977Z', 'Beatrice', 'Di Felice', 'beatrice.difelice@example.com', NULL, 'bdifelice', '$2y$10$oD88yXBLGTAzQvGcR2Q.9.DGReHVrQM7Y1qV/iwSWsRFyip6zu4OW'),
-('FRRSFO83S54Z901V', 'Sofia', 'Ferrando', 'sofia.ferrando@example.net', NULL, 'sferrando', '$2y$10$ATgt0d3mugisnV.Q36gILe/LySS9o6RgGzmjMT7zhDNj5lHP3elIW'),
-('RSSMRA85L24Z962Y', 'Mario', 'Rossi', 'mario.rossi85@example.org', 'https://www.mariorossimiele.example', 'mrossi85', '$2y$10$Ywrwxop/Ep2HlM.SkKnwbOLWUFgi7GF8MnpMfknxBuQnqtvHI9VQW'),
-('BNISFO93L43Z973U', 'Sofia', 'Bini', 'sofia.bini@example.com', NULL, 'sbini', '$2y$10$.pFpLpAg873.fOMNM0qYaOV2YHVyu.0IdOfB1jPVQk.NdlIY60NKK'),
-('LPRCLD00D28Z929E', 'Claudio', 'Lo Presti', 'claudio.lopresti@example.com', NULL, 'clopresti', '$2y$10$IY46ozyff4BWMSIgxLXts.e46CESvD6.2GNfX8goVXgSi8q5zRtTi'),
-('RNDSFN83T22Z933P', 'Stefano', 'Rinaudo', 'stefano.rinaudo@example.com', 'https://www.apirinaudo.example', 'srinaudo', '$2y$10$e/0Mu3.WBuS8O8vcqI0p9uQ2YjSuyVoOBzX8hJFByk45RTs2OfU0q'),
-('PLLCRL66S18Z905V', 'Carlo', 'Pellegrini', 'carlo.pellegrini@example.org', 'https://www.mielepellegrini.example', 'cpellegrini', '$2y$10$03GeQvujFXvmj9gnzejK4uwXejJERA0u6UqaxFvdumh9eOsWC/P.e'),
-('SLASLV93T42Z998G', 'Silvia', 'Sala', 'silvia.sala@example.net', NULL, 'ssala', '$2y$10$Ww9.fctIHIPeTpie1MrIcuFyo6UItgUuAYlY4vruwOPqQVR5vLWC6'),
-('MRTNNA72L58Z988U', 'Anna', 'Moretti', 'anna.moretti@example.com', NULL, 'amoretti', '$2y$10$ZF7tmX3oa5GVhqvINe4pc.FgQ6oB8b0MWhbPa6JmwTE6.qB8jwgQG'),
-('CCCBRC99L63Z903T', 'Beatrice', 'Cecchi', 'beatrice.cecchi@example.com', 'https://www.beatricececchimiele.example', 'bcecchi', '$2y$10$8964UyuNGO5n1gfsRtL53uadKIj1e/ZQlMFOUDzlMkljs.XICLkuO'),
-('ZNNLCU73D27Z973Q', 'Luca', 'Zanon', 'luca.zanon@example.org', 'https://www.apizanon.example', 'lzanon', '$2y$10$K245El77Scsf7B4YOpiYNOmD2l33SPIkMWBurgqLsYeGYbysV1fXi'),
-('DLLMRT72M47Z968I', 'Marta', 'Dell''Acqua', 'marta.dellacqua@example.org', NULL, 'mdellacqua', '$2y$10$z6F7RLMx5yU7DC8qzTfanuPIJXu/klVjk1C1ZrGhuw2/M89M02i1q'),
-('BRNVNT93C65Z943U', 'Valentina', 'Brunetti', 'valentina.brunetti@example.com', 'https://www.mielebrunetti.example', 'vbrunetti', '$2y$10$Y0rd9JXl/YA9S2Iu3zZTDum.xaGtLGY9RcUO9wB4ZuyEjZIAGDW2q'),
-('MRCLCU72M55Z948S', 'Lucia', 'Marcon', 'lucia.marcon@example.net', 'https://www.apicolturamarcon.example', 'lmarcon', '$2y$10$uVviA8QekjwTARChU3e00eb19EYkC0aGFnJ885RBYxDKtrflyJ02.'),
-('DLCGRG76B65Z935R', 'Giorgia', 'De Luca', 'giorgia.deluca@example.org', NULL, 'gdeluca', '$2y$10$y012WmJqVwgPAjw8ad3bJ.Ll0FqqJBhJ6emLAIEJOkYqupcu2heMi');
+('CNINCL81H11Z996S', 'Nicola', 'Ciani', 'nicola.ciani@example.com', NULL, 'nciani', '$2y$10$naUSwzZvSyWJreLdgIUfKuqhh3DhohJCOm8f3xolSW78LU4EF24xi'),
+('DSTMSM62C12Z944G', 'Massimo', 'Di Stefano', 'massimo.distefano@example.com', 'https://www.apicolturadistefano.example', 'mdistefano', '$2y$10$xtDM9HcOB3L1Gzl8Lke8f.XCbSwJ/PF5Nhn3BkLYLJ.Tjj0o50282'),
+('RGHFRC96D45Z938J', 'Federica', 'Righi', 'federica.righi@example.net', 'https://www.federicarighimiele.example', 'frighi', '$2y$10$lfW2RVKA8lGcTvsns5jgc..yC9vbc.oMAYoE1oqp20QIrx1zm33H6'),
+('FRRGRG63L19Z929P', 'Giorgio', 'Ferrari', 'giorgio.ferrari@example.org', NULL, 'gferrari', '$2y$10$.MfECu39AlKMRoRwcDUnXOhaKErJxeRuKGstdx.w8LYzO7DT4Mcji'),
+('MSRSLV80S51Z919J', 'Silvia', 'Moser', 'silvia.moser@example.net', NULL, 'smoser', '$2y$10$oOvVUbGOvlDfncBy4WRH3.ZXuG1w7MT6iY8aYjGtcz7z1yMY4kyni'),
+('GNTBRN76C16Z985T', 'Bruno', 'Gentile', 'bruno.gentile@example.com', NULL, 'bgentile', '$2y$10$MPQx.LJlRo2TYKJgcdWXWuSuUS/pJ5ErODRuiOj0qaEWAUwkFzRyK'),
+('CCCDVD87D02Z986F', 'Davide', 'Cecchi', 'davide.cecchi@example.net', 'https://www.apicolturacecchi.example', 'dcecchi', '$2y$10$bUMPnaVtGlv1.sjrX5g28OdY/KaFmo4m9CzDyiGMCLCAi6q8x4Y1K'),
+('LNZGCM93C15Z914G', 'Giacomo', 'Lenzi', 'giacomo.lenzi@example.com', 'https://www.giacomolenzimiele.example', 'glenzi', '$2y$10$GDE6dDGbV6N4Wfentwn/Fu5goEHBUAqaU7kTP5pkzVhb1xvWlz0Ui'),
+('PRDPLA58R01Z992F', 'Paolo', 'Parodi', 'paolo.parodi@example.org', 'https://www.mieleparodi.example', 'pparodi', '$2y$10$ZWPyi127s5eHXpREbFyACevtk5kwGtXQO/JN9umc06d5C4sjSlWbW'),
+('DNEMTN92M44Z922T', 'Martina', 'Deiana', 'martina.deiana@example.net', NULL, 'mdeiana', '$2y$10$Y1EVshD55vIzUtNRIOy7VuJqMArwCERq4OuUAYsx9yJubSKd0Caii'),
+('PRSSLV76B57Z919G', 'Silvia', 'Piras', 'silvia.piras@example.net', NULL, 'spiras', '$2y$10$9/dteJCObsWl/535ks3R0O53xnfxFQpDGJ5NbD/Xgf5Shm5j8TXv2'),
+('BNCGLI84B43Z998O', 'Giulia', 'Bianchi', 'giulia.bianchi84@example.com', NULL, 'gbianchi84', '$2y$10$KkEKhg1BH8ErG3dUEU8qiO0W.AyXF4N8bRub5zoVTbxFzaOxf3F.2'),
+('RNDCLD56A12Z948C', 'Claudio', 'Rinaudo', 'claudio.rinaudo@example.org', NULL, 'crinaudo', '$2y$10$T/GHdX.AmUILKH18SLUjhuroWxAHphjrVjH8blZlFZYO40WQQc9SW'),
+('LMBVIO59M04Z995F', 'Ivo', 'Lombardi', 'ivo.lombardi@example.net', NULL, 'ilombardi', '$2y$10$cXPZxJ2OX6E6X11FirPUjO3ECmGn0ish3Igs5fdxSzj7VARc.MuEC'),
+('PNNGCM79M08Z985H', 'Giacomo', 'Pinna', 'giacomo.pinna@example.org', 'https://www.apicolturapinna.example', 'gpinna', '$2y$10$YqWWYa.AdagLyA2kABr57.DH9v.1lOzsjLJBNO4m/KzmBGMqTvcum'),
+('FAEGLI64P23Z951S', 'Gioele', 'Faè', 'gioele.fae@example.net', 'https://www.apifae.example', 'gfae', '$2y$10$UXTf3HFBUH3mUD5tNH8d2OxTtL.n47FquLtczSPu2NHhLH6ZQijWK'),
+('BNCGLI99H45Z944D', 'Giulia', 'Bianchi', 'giulia.bianchi99@example.com', NULL, 'gbianchi99', '$2y$10$mXHh95o22XK5OW.97mMxq.QUwoxoUmPm2Kgi.z5Dpe7L6P0Bjrnbe'),
+('CSTLSE65B61Z934S', 'Elisa', 'Costa', 'elisa.costa@example.org', 'https://www.apicolturacosta.example', 'ecosta', '$2y$10$ziUcr.yzVq1m8CgG.MBq9OS.NGc1gX/oJvDtcZAgjeobY82JBgwfi'),
+('CNTRRT95T03Z966I', 'Roberto', 'Conti', 'roberto.conti@example.com', NULL, 'rconti', '$2y$10$eAOmD3qypoqwdG9bO7mFueoLwCKIi3nfbqD9X6jAnLTdzX287qQw.'),
+('TMSSLV78C53Z946G', 'Silvia', 'Tomasin', 'silvia.tomasin@example.org', NULL, 'stomasin', '$2y$10$PqZUxnwW5NyyZmydofXfY.prSN9zgXuYoJ.9ioFOMP4B01K2zFy.e'),
+('VLLNDA61C52Z967P', 'Nadia', 'Villa', 'nadia.villa@example.com', 'https://www.apicolturavilla.example', 'nvilla', '$2y$10$CyfogqkHc745107loHYHIu7e4ylLnsmvwh9iz7c/of5CE5mBAuNy2'),
+('MRTFNC66D07Z929I', 'Franco', 'Martini', 'franco.martini@example.com', NULL, 'fmartini', '$2y$10$9ZVbRczYw/DCrNR6VCJCAutrImsroerEqpfeZ0lWiIeVZj2IwsHvC'),
+('GLTLNE98D60Z985D', 'Elena', 'Galeotti', 'elena.galeotti@example.org', NULL, 'egaleotti', '$2y$10$AKUkGfie/nWL9KnmN/3/oOQs33qDJmFAof4e2YcPBAXhSVWcuB1Ka'),
+('DNGNCL68E13Z905H', 'Niccolò', 'D''Angelo', 'niccolo.dangelo@example.org', 'https://www.apicolturadangelo.example', 'ndangelo', '$2y$10$nBHjB0Oujl2WUj.Badnpm.FoJJk1Ie.tj5gCGSdBmcIi5x3LCjulK'),
+('ZNRBRC88C42Z972Y', 'Beatrice', 'Zanier', 'beatrice.zanier@example.com', 'https://www.apizanier.example', 'bzanier', '$2y$10$G3bi1HPEXiPL9hBQIhAGW.FcHDL7TtIRcHJ4l442AlvORUqM2gcEO'),
+('LNZFRC94D56Z946Q', 'Federica', 'Lenzi', 'federica.lenzi@example.com', 'https://www.mielelenzi.example', 'flenzi', '$2y$10$Jm0X6/kEyPNhxy8dTRgmwO7oq4b3nAnJ1dSVkMM06BPveyFdSoHxS'),
+('GRDTMS70B04Z934W', 'Tommaso', 'Giordano', 'tommaso.giordano@example.com', NULL, 'tgiordano', '$2y$10$rgYewi7FpSH/ohIFhId7leY60uHWdlsAT97BIvwQxrJXaonxux5fS'),
+('CNGMSM87T22Z965Z', 'Massimo', 'Cingolani', 'massimo.cingolani@example.net', 'https://www.apicolturacingolani.example', 'mcingolani', '$2y$10$fGBs4jeF27v5PyVNmsRuEO5XPKAKeVu/ZffsLb9oCQRI1SwAO9wJW'),
+('GRCPTR94T28Z952R', 'Pietro', 'Greco', 'pietro.greco@example.net', NULL, 'pgreco', '$2y$10$A.FZa1ImqFPgDeMAg8RyIuTcM1dbGDiMhElfd4StYTdLPEWGjOpSO'),
+('FMGCHR95P62Z935W', 'Chiara', 'Fumagalli', 'chiara.fumagalli@example.com', 'https://www.apifumagalli.example', 'cfumagalli', '$2y$10$2A33HvTNFbvNZmxZwAxRg.O0QUe8fIYdqPG6gdwwwi89HeYz08WAO'),
+('BRBGUO57E13Z946Z', 'Ugo', 'Barbieri', 'ugo.barbieri@example.org', 'https://www.mielebarbieri.example', 'ubarbieri', '$2y$10$SU2ryZuEK9GOZvkBOam0A.l.g/SCSuW6bjjQdNvjSihjAgdpIzoxC'),
+('STRMRC69M05Z979I', 'Marco', 'Strippoli', 'marco.strippoli@example.org', NULL, 'mstrippoli', '$2y$10$0LuaBW2cYxaRWeMdkkDNze.RxGgNTz9lSkOuazvgNFxP0zjsNj8bq'),
+('BRTSRA65S43Z915E', 'Sara', 'Bertolini', 'sara.bertolini@example.com', 'https://www.apibertolini.example', 'sbertolini', '$2y$10$yUJWCOURaMn5D.3TEfYdbOMYEFoOjYJwu4sRaKJDSdEDaD7NclNI.'),
+('RSSMRA71R05Z947I', 'Mario', 'Rossi', 'mario.rossi71@example.org', NULL, 'mrossi71', '$2y$10$aEF2VwtlpqVLK7NppOd/3OfNaVIHj0YUX2HjgslCXeNogkOV3yehC'),
+('SLAGPP90R19Z986M', 'Giuseppe', 'Sala', 'giuseppe.sala@example.com', NULL, 'gsala', '$2y$10$63tsKiSj7WuE0OSutFWmSOomusvhF3Hj5TDVnaOeL7uRP4uvh52su'),
+('TFFNCL58M25Z945W', 'Nicola', 'Toffolo', 'nicola.toffolo@example.net', NULL, 'ntoffolo', '$2y$10$kqqW5zm/6kU8.vyqe6/pGOz8Iu4DqvJfUqfuYS0IflvL1VwveibgW'),
+('LPRDNL59H43Z991K', 'Daniela', 'Lo Presti', 'daniela.lopresti@example.net', NULL, 'dlopresti', '$2y$10$LPhL0ZrANkH7d14PNM3CbOnpfrhG8TJ6kyS9z1hujd2dDt7ZsN3ii'),
+('ZNLPLA61R47Z901U', 'Paola', 'Zanella', 'paola.zanella@example.net', 'https://www.apicolturazanella.example', 'pzanella', '$2y$10$vtq8H205x/qPygHP/Pnl8OEUBXa2SXSA0Q42s6HNAOh2tvKdWYe32'),
+('SCDSLV76R55Z980M', 'Silvia', 'Scuderi', 'silvia.scuderi@example.org', NULL, 'sscuderi', '$2y$10$HD.a6iw8zQU6u4YLXmwiPOTaG89sAukF8Gedh8nrmERaD.IJXSSDW'),
+('SNNNTN63L18Z926I', 'Antonio', 'Sanna', 'antonio.sanna@example.com', 'https://www.mielesanna.example', 'asanna', '$2y$10$a1h/aA8192qEtteLZVSF4eqZ8jEpqnA/RuFMyEci/ihMEch68.ln.'),
+('RSSSVT86S09Z923Q', 'Salvatore', 'Russo', 'salvatore.russo@example.com', NULL, 'srusso', '$2y$10$a3nBpym/w8TVmS0KHwOz7.KuMRs1dNMLwxCWgXM4LS34zzpH.gFJi'),
+('GLLSFN66P01Z962Z', 'Stefano', 'Galli', 'stefano.galli@example.com', 'https://www.mielegalli.example', 'sgalli', '$2y$10$9/ejrPowXfTmif3fzWped.Ls2YbpNWyT8b9JqyNvD/SWNB2VyHz/2'),
+('TMSGRG72L60Z949D', 'Giorgia', 'Tomasin', 'giorgia.tomasin@example.com', NULL, 'gtomasin', '$2y$10$PRVODlJEkVWiudKSPzDtXeD3mojcVpEqTeKv8h81sgQFNTMvC1CZe'),
+('NNCFBA72R05Z998B', 'Fabio', 'Innocenti', 'fabio.innocenti@example.org', 'https://www.apicolturainnocenti.example', 'finnocenti', '$2y$10$roLHQslXftAtjCImcxX2me3byVW3V1nAe7e8uwXHEr1K1AqDkteIi'),
+('GLLGPP64M20Z952U', 'Giuseppe', 'Gallo', 'giuseppe.gallo@example.net', NULL, 'ggallo', '$2y$10$yJu47sjUcYwzHEMP7jVjqeHUht0p6DZmHZukb3/8nf6sOFhVLtPre'),
+('DLLSMN71C09Z902K', 'Simone', 'Dell''Orto', 'simone.dellorto@example.net', NULL, 'sdellorto', '$2y$10$W2g1yszWpCXwAl5rntdIbOhKIfDwswopBRKYZdUKL93EpKF8h9Kfq'),
+('PPPMTN73E56Z979B', 'Martina', 'Pappalardo', 'martina.pappalardo@example.com', 'https://www.martinapappalardomiele.example', 'mpappalardo', '$2y$10$EmKee4xsoeXfq5xXvAqU2uHfMe.40KoTdd7fxaL/Gm38zlx/LQsoG'),
+('FRLFNC92T27Z997H', 'Francesco', 'Furlan', 'francesco.furlan@example.net', 'https://www.apifurlan.example', 'ffurlan', '$2y$10$W2zFCuYy9fOgAnE.vs2z..EiB1bawig4Xf1hS7e4g8YFwohnOcBAq'),
+('RGHMSM94S04Z944Q', 'Massimo', 'Righi', 'massimo.righi@example.org', NULL, 'mrighi', '$2y$10$DFSGOFz4.o26Qgt23XIq2u02JSJBVVlgKZMZ3VBbl5pp67Q96yjNG'),
+('BRMLCU87L03Z962J', 'Luca', 'Brambilla', 'luca.brambilla@example.org', 'https://www.mielebrambilla.example', 'lbrambilla', '$2y$10$MiH080ij7zdmkqRZGFZy/OQUjjv6i9Ff31glDTdXxKk0x1u9uUfHa'),
+('DFLBRC80D50Z977Z', 'Beatrice', 'Di Felice', 'beatrice.difelice@example.com', NULL, 'bdifelice', '$2y$10$TYNwwg06rH7Z2ss3smp7DO3ZzQSHE14To2RtFto6tlRuqGyfXW2UW'),
+('FRRSFO83S54Z901V', 'Sofia', 'Ferrando', 'sofia.ferrando@example.net', NULL, 'sferrando', '$2y$10$XHfDCafR8bhy214yzPoWEee692FnO6SMWvS3dROmRN1S8w3hhdrYe'),
+('RSSMRA85L24Z962Y', 'Mario', 'Rossi', 'mario.rossi85@example.org', 'https://www.mariorossimiele.example', 'mrossi85', '$2y$10$JijaBw0L2.6V0ojFoz6b9Omyuh5DnhNPyshtTY1YgR8H7wOpORlnO'),
+('BNISFO93L43Z973U', 'Sofia', 'Bini', 'sofia.bini@example.com', NULL, 'sbini', '$2y$10$nTxtpdzRlluJn3BOULeQuuYNBp19ThAjpgl.Q8IUBjhqtyjrRLkWq'),
+('LPRCLD00D28Z929E', 'Claudio', 'Lo Presti', 'claudio.lopresti@example.com', NULL, 'clopresti', '$2y$10$pSwe0nrOKhSFV8pbsRurC.A9x5SHHMeNDY4SiICBQtmcj6jmTYyS.'),
+('RNDSFN83T22Z933P', 'Stefano', 'Rinaudo', 'stefano.rinaudo@example.com', 'https://www.apirinaudo.example', 'srinaudo', '$2y$10$hYuKjk/v7/eJ55L1pkzqxeyolbPFLUgc6LsIPVT/UWOSnF2mPeP6y'),
+('PLLCRL66S18Z905V', 'Carlo', 'Pellegrini', 'carlo.pellegrini@example.org', 'https://www.mielepellegrini.example', 'cpellegrini', '$2y$10$th7kWaDDrU8djPrsZcv8u.tculIRcpvaOzWUkl2c0sVUYcWzucX7G'),
+('SLASLV93T42Z998G', 'Silvia', 'Sala', 'silvia.sala@example.net', NULL, 'ssala', '$2y$10$1cQAzUJ0975VpQh9JziyaOqK3PnldMbXDqrtykC7OZof18HtltGuW'),
+('MRTNNA72L58Z988U', 'Anna', 'Moretti', 'anna.moretti@example.com', NULL, 'amoretti', '$2y$10$MqE3fcUrjf11Ja9S1y1pN.mrZKXwgS2JKslLLell2mzlvjNkN3kmy'),
+('CCCBRC99L63Z903T', 'Beatrice', 'Cecchi', 'beatrice.cecchi@example.com', 'https://www.beatricececchimiele.example', 'bcecchi', '$2y$10$zRCjt5pP8BbjFI/97gZmeO4Ef6clc4Wcd1LB7hrrk6/i8HFkRD0lC'),
+('ZNNLCU73D27Z973Q', 'Luca', 'Zanon', 'luca.zanon@example.org', 'https://www.apizanon.example', 'lzanon', '$2y$10$yHoBtx3korKg7Cp1Zj1f3es5d2mg3QZDG.TtYj1vQCUkhMeiZimES'),
+('DLLMRT72M47Z968I', 'Marta', 'Dell''Acqua', 'marta.dellacqua@example.org', NULL, 'mdellacqua', '$2y$10$1X8oCDEJdoHG3s09ZN7gmOrFASxSQ/A9kZMqkrSjQhA/t9hy2hQ62'),
+('BRNVNT93C65Z943U', 'Valentina', 'Brunetti', 'valentina.brunetti@example.com', 'https://www.mielebrunetti.example', 'vbrunetti', '$2y$10$p3bUL3EsjR6APxClEjjype78bzFZjMmnR19tGvnQ1o13kbI14Y.Y.'),
+('MRCLCU72M55Z948S', 'Lucia', 'Marcon', 'lucia.marcon@example.net', 'https://www.apicolturamarcon.example', 'lmarcon', '$2y$10$c9cF/oTok6QgKsr9xB9NseULweNdRUkx7VsEJwlAfi3xSV/bVtc1K'),
+('DLCGRG76B65Z935R', 'Giorgia', 'De Luca', 'giorgia.deluca@example.org', NULL, 'gdeluca', '$2y$10$4h.epAL9KgKgdPuba0267uf2SYsV2zdFvU3VnyzjuSDfZ28k8bRIq');
 
 -- APIARIO
 INSERT INTO APIARIO (codice, num_arnie, localita, codice_fiscale, denominazione_miele, codice_comune) VALUES
@@ -567,16 +575,6 @@ INSERT INTO APIARIO (codice, num_arnie, localita, codice_fiscale, denominazione_
 ('AP178', 14, 'Pra'' di Mezzo', 'TMSGRG72L60Z949D', 'Millefiori', '093002'),
 ('AP179', 19, 'Ca'' di Sopra', 'MSRSLV80S51Z919J', 'Rododendro del Trentino', '022022'),
 ('AP180', 40, 'Monte Croce', 'CNGMSM87T22Z965Z', 'Coriandolo delle Marche', '043008');
-
--- ANNO
-INSERT INTO ANNO (anno) VALUES
-(2020),
-(2021),
-(2022),
-(2023),
-(2024),
-(2025),
-(2026);
 
 -- PRODUZIONE
 INSERT INTO PRODUZIONE (codice_apiario, anno, quantita) VALUES

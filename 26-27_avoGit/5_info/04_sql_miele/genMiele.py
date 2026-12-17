@@ -37,9 +37,15 @@ CREATE TABLE COMUNE (
     FOREIGN KEY (sigla_provincia) REFERENCES PROVINCIA(sigla)
 );
 
+CREATE TABLE TIPOLOGIA (
+    nome VARCHAR(20) PRIMARY KEY,
+    descrizione VARCHAR(200) NOT NULL
+);
+
 CREATE TABLE MIELE (
     denominazione VARCHAR(60) PRIMARY KEY,
-    tipologia ENUM('nazionale', 'regionale', 'territoriale', 'DOP') NOT NULL
+    nome_tipologia VARCHAR(20) NOT NULL,
+    FOREIGN KEY (nome_tipologia) REFERENCES TIPOLOGIA(nome)
 );
 
 CREATE TABLE APICOLTORE (
@@ -66,17 +72,12 @@ CREATE TABLE APIARIO (
         ON UPDATE CASCADE
 );
 
-CREATE TABLE ANNO (
-    anno SMALLINT UNSIGNED PRIMARY KEY
-);
-
 CREATE TABLE PRODUZIONE (
     codice_apiario VARCHAR(10),
     anno SMALLINT UNSIGNED,
     quantita DECIMAL(8,2) NOT NULL CHECK (quantita >= 0),
     PRIMARY KEY (codice_apiario, anno),
-    FOREIGN KEY (codice_apiario) REFERENCES APIARIO(codice),
-    FOREIGN KEY (anno) REFERENCES ANNO(anno)
+    FOREIGN KEY (codice_apiario) REFERENCES APIARIO(codice)
 );"""
 
 # ---------------------------------------------------------------- territorio
@@ -168,6 +169,12 @@ for s in ("CS", "RC", "AO"):
     VUOTI |= {(s, n) for n in COMUNI[s]}
 
 # ---------------------------------------------------------------- mieli
+TIPOLOGIE = [
+    ("nazionale", "Miele prodotto in tutto il territorio italiano"),
+    ("regionale", "Miele legato al territorio di una regione"),
+    ("territoriale", "Miele legato a una zona più piccola di una regione"),
+    ("DOP", "Miele a Denominazione di Origine Protetta, con disciplinare di produzione"),
+]
 MIELI = [
     ("Millefiori", "nazionale"), ("Acacia", "nazionale"), ("Castagno", "nazionale"),
     ("Tiglio", "nazionale"), ("Girasole", "nazionale"), ("Melata di bosco", "nazionale"),
@@ -606,7 +613,8 @@ with open(sys.argv[1], "w", encoding="utf-8") as f:
            [(s, n, r) for s, n, r, _ in PROVINCE])
     insert(f, "COMUNE", ["codice", "nome", "sigla_provincia"],
            [(c["codice"], c["nome"], c["sigla"]) for c in comuni])
-    insert(f, "MIELE", ["denominazione", "tipologia"], MIELI)
+    insert(f, "TIPOLOGIA", ["nome", "descrizione"], TIPOLOGIE)
+    insert(f, "MIELE", ["denominazione", "nome_tipologia"], MIELI)
     insert(f, "APICOLTORE", ["codice_fiscale", "nome", "cognome", "email", "sito_web",
                              "username", "password_hash"],
            [(p["cf"], p["nome"], p["cognome"], p["email"], p["sito"], p["username"], p["hash"])
@@ -615,7 +623,6 @@ with open(sys.argv[1], "w", encoding="utf-8") as f:
                           "denominazione_miele", "codice_comune"],
            [(a["codice"], a["arnie"], a["localita"], a["persona"]["cf"], a["miele"],
              a["comune"]["codice"]) for a in sorted(apiari, key=lambda a: a["codice"])])
-    insert(f, "ANNO", ["anno"], [(y,) for y in ANNI])
     insert(f, "PRODUZIONE", ["codice_apiario", "anno", "quantita"],
            [(c, y, v) for (c, y), v in sorted(prod.items(), key=lambda kv: (kv[0][1], kv[0][0]))])
 
@@ -764,7 +771,7 @@ w("# Miele: dati di prova\n")
 w("- Script: `datiProvaMiele.sql`, nel repo in `26-27_avoGit/5_info/04_sql_miele/` con `genMiele.py` e `verificaMiele.py`. Crea il database `miele_prova` (se esiste lo cancella e "
   "lo ricrea) con le tabelle di `01_SOL_miele.md`.")
 w("- Generato da `genMiele.py` (seed 2023). Password di prova nel commento in testa allo script.")
-w(f"- Righe attese calcolate dal generatore e verificate su MAMP (MySQL 8.0.46) il 2026-12-11 con "
+w(f"- Righe attese calcolate dal generatore e verificate su MAMP (MySQL 8.0.46) il 2026-12-16 con "
   f"`verificaMiele.py`. Anno {RIF} (`YEAR(CURDATE()) - 1` nel 2026).")
 w("- Da terminale il client di MAMP si collega in latin1 e mostra gli accenti come `�`: i dati sono giusti "
   "(lo script usa `SET NAMES utf8mb4`). In PHP serve `mysqli_set_charset($conn, 'utf8mb4')`.\n")
@@ -772,8 +779,9 @@ w("- Da terminale il client di MAMP si collega in latin1 e mostra gli accenti co
 w("## Tabelle\n")
 w("| Tabella | Righe |\n|---|---|")
 for t, n in [("REGIONE", len(REGIONI)), ("PROVINCIA", len(PROVINCE)), ("COMUNE", len(comuni)),
-             ("MIELE", len(MIELI)), ("APICOLTORE", len(persone)), ("APIARIO", len(apiari)),
-             ("ANNO", len(ANNI)), ("PRODUZIONE", len(prod))]:
+             ("TIPOLOGIA", len(TIPOLOGIE)), ("MIELE", len(MIELI)),
+             ("APICOLTORE", len(persone)), ("APIARIO", len(apiari)),
+             ("PRODUZIONE", len(prod))]:
     w(f"| {t} | {n} |")
 w("")
 
@@ -795,7 +803,7 @@ casi = [
     ("Comuni omonimi", "Castro (BG, LE), Calliano (AT, TN), San Teodoro (SS, ME)",
      "GROUP BY COMUNE.nome invece del codice (I4)"),
     ("Territoriale solo dal 2026", f"Faè Gioele e Russo Salvatore: 610.00 + 540.50 = 1150.50 nel 2026",
-     "4c (assente), A6 senza WHERE"),
+     "4c (0 kg nel 2025), A6 senza WHERE"),
     ("DOP sotto soglia", "DOP 2025 = 891.15", "A6"),
     ("Pari merito al massimo", f"1850.00 nel 2025: {cod('martini_monghidoro')} (Martini) e "
      f"{cod('sanna_orgosolo')} (Sanna); 1850.00 nel 2024: {cod('conti_alba')} (Conti); "
@@ -812,7 +820,6 @@ casi = [
     ("Esattamente 3 apiari", f"{len(a5) - len(a5_piu)} apicoltori, tra cui Zanella, Galeotti, Brambilla, "
      "D'Angelo, Dell'Acqua", "A5 (>= 3 o > 3)"),
     ("Mieli senza apiari", ", ".join(mieli_vuoti), "LEFT JOIN da MIELE"),
-    ("Anno senza produzione", "2020 in ANNO, nessuna riga in PRODUZIONE", "LEFT JOIN da ANNO"),
     ("Apostrofi e accenti", "D'Angelo Niccolò, Dell'Acqua, Faè, Forlì-Cesena, Cefalù, località Ca' di Sopra",
      "stringhe in SQL e in PHP"),
     ("Una sola arnia", f"Greco Pietro ({cod('greco_alberobello')})", "CHECK num_arnie >= 1, MIN"),
@@ -831,14 +838,15 @@ righe = [
      f"INTERSECT «ha un DOP» e «ha un apiario in Veneto» {len(s4a_int)}"),
     ("4b solo regioni con apiari", str(len(ap_reg)), "mancano 4 regioni", "—"),
     ("4b tutte le regioni", str(len(REGIONI)), "4 regioni a 0", "COUNT(*): vedi tabella sotto"),
-    ("4c", str(len(kg_tip_rif)), "territoriale assente", "anno sbagliato: territoriale compare solo nel 2026"),
+    ("4c", str(len(TIPOLOGIE)), "territoriale a 0", "anno nel WHERE: 3; JOIN invece di LEFT JOIN: 3; "
+     "senza COALESCE: territoriale NULL; anno 2026: territoriale 1150.50"),
     ("L1, L2", str(len(senza_ap)), "", "JOIN invece di LEFT JOIN: 0"),
     ("L3", str(len(l3)), "", f"anno nel WHERE: 0; senza anno: {len(mai)} (mai dichiarato)"),
     ("L4", str(entrambi + solo24 + solo25),
      f"{entrambi} con tutti e due gli anni, {solo24} solo 2024, {solo25} solo 2025",
      f"UNION ALL: {2 * entrambi + solo24 + solo25}; solo la prima SELECT: {entrambi + solo24}"),
     ("A1", "1", f"somma {kg(somma)}, media {media1}, min 0.00, max 1850.00, dichiarazioni {len(vals)}", ""),
-    ("A2", str(len(ANNI) - len(anni_vuoti)), "il 2020 non c'è", "da ANNO con LEFT JOIN: 7 righe"),
+    ("A2", str(len(ANNI) - len(anni_vuoti)), "dal 2021 al 2026", ""),
     ("A3", str(len(a3)), "Lombardi c'è, con 0.00",
      f"GROUP BY solo cognome, nome: {len(a3_nomi)} (i Rossi Mario sommati)"),
     ("A4", str(len(persone)), f"{len(a4_null) + len(a4_zero)} a 0 ({len(a4_null)} senza dichiarazioni + Lombardi)",
@@ -869,8 +877,7 @@ w("")
 w("## 4c e A6: kg per tipologia\n")
 w(f"| Tipologia | {RIF} | Tutti gli anni |\n|---|---|---|")
 for t in ["nazionale", "regionale", "territoriale", "DOP"]:
-    v = kg_tip_rif.get(t)
-    w(f"| {t} | {kg(v) if v is not None else '—'} | {kg(kg_tip_tutti[t])} |")
+    w(f"| {t} | {kg(kg_tip_rif.get(t, Decimal(0)))} | {kg(kg_tip_tutti[t])} |")
 w("")
 
 w("## A2: produzione per anno\n")
